@@ -1,0 +1,659 @@
+{
+  "branch": "A_clean",
+  "config": {
+    "architecture": "SmallCNN_v1",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "base_epoch": 5,
+    "base_path": "checkpoints/clean_seed42_v1/shared_clean.pt",
+    "base_sha256": "200497ae5c63ff95a7f0a60e5bf4485d86279c29305a9e85b909c608dc322753",
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "seed": 42,
+    "corruption_seed": 314,
+    "validation_seed": 2718,
+    "corruption_types": [
+      "gaussian_noise",
+      "gaussian_blur"
+    ],
+    "noise_std": [
+      0.04,
+      0.06,
+      0.08,
+      0.09,
+      0.1
+    ],
+    "blur_sigma": [
+      0.4,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ],
+    "corruption_reference": "https://github.com/hendrycks/robustness/blob/master/ImageNet-C/create_c/make_cifar_c.py",
+    "blur_boundary_mode": "nearest",
+    "blur_truncate": 4.0,
+    "views_per_severity": 3,
+    "severity_levels": 5,
+    "epochs": 15,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "optimizer_state": "restored from shared checkpoint",
+    "learning_rate": 0.0003,
+    "normalization": {
+      "mean": [
+        0.4918399328533497,
+        0.4825411911934915,
+        0.44681958341843686
+      ],
+      "std": [
+        0.24705073072319012,
+        0.24354212224302474,
+        0.26169221308322804
+      ]
+    },
+    "train_size": 45000,
+    "validation_size": 5000
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "clean_validation": {
+        "loss": 0.754280517578125,
+        "accuracy": 0.7468,
+        "error": 0.2532,
+        "seconds": 3.269825162000018,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.12061240234375,
+        "accuracy": 0.6256,
+        "error": 0.37439999999999996,
+        "seconds": 2.7787307650000344,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.5198020833333333,
+        "accuracy": 0.8262,
+        "error": 0.17379999999999995,
+        "seconds": 5.931152242999929,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.713126953125,
+        "accuracy": 0.7598,
+        "error": 0.24019999999999997,
+        "seconds": 0.6479991659999769,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.08870126953125,
+        "accuracy": 0.6406,
+        "error": 0.35940000000000005,
+        "seconds": 1.7330112079999935,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.48448780381944445,
+        "accuracy": 0.8375111111111111,
+        "error": 0.1624888888888889,
+        "seconds": 7.311281487999963,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.713825244140625,
+        "accuracy": 0.7584,
+        "error": 0.24160000000000004,
+        "seconds": 0.6335033479999765,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.12362998046875,
+        "accuracy": 0.635,
+        "error": 0.365,
+        "seconds": 1.597555754000041,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.45730920138888886,
+        "accuracy": 0.8462888888888889,
+        "error": 0.15371111111111113,
+        "seconds": 5.850500969999985,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.722367236328125,
+        "accuracy": 0.7606,
+        "error": 0.23939999999999995,
+        "seconds": 1.0352266539999846,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.15163759765625,
+        "accuracy": 0.6238,
+        "error": 0.3762,
+        "seconds": 2.6262465030000612,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.4281056423611111,
+        "accuracy": 0.8564222222222222,
+        "error": 0.1435777777777778,
+        "seconds": 6.22945989599998,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.73982890625,
+        "accuracy": 0.7566,
+        "error": 0.24339999999999995,
+        "seconds": 0.6194525440000689,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.1565271484375,
+        "accuracy": 0.6376,
+        "error": 0.36240000000000006,
+        "seconds": 1.6572714960000212,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 0.4053930121527778,
+        "accuracy": 0.8652888888888889,
+        "error": 0.13471111111111111,
+        "seconds": 7.481182862000082,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.727589453125,
+        "accuracy": 0.7584,
+        "error": 0.24160000000000004,
+        "seconds": 0.949094338000009,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.17207744140625,
+        "accuracy": 0.6386,
+        "error": 0.36140000000000005,
+        "seconds": 1.674338751999926,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 0.3808358506944444,
+        "accuracy": 0.8729777777777777,
+        "error": 0.12702222222222226,
+        "seconds": 5.871149424000009,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.73787490234375,
+        "accuracy": 0.7578,
+        "error": 0.24219999999999997,
+        "seconds": 0.6659232519999705,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.17605,
+        "accuracy": 0.629,
+        "error": 0.371,
+        "seconds": 1.6244536540000354,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "loss": 0.3598046875,
+        "accuracy": 0.8800888888888889,
+        "error": 0.11991111111111108,
+        "seconds": 7.580192398000008,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.748402978515625,
+        "accuracy": 0.76,
+        "error": 0.24,
+        "seconds": 0.6430255860000216,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.184703515625,
+        "accuracy": 0.636,
+        "error": 0.364,
+        "seconds": 1.6372677509999676,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "loss": 0.3357445529513889,
+        "accuracy": 0.8896,
+        "error": 0.11040000000000005,
+        "seconds": 5.942032740000059,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.771586767578125,
+        "accuracy": 0.7536,
+        "error": 0.24639999999999995,
+        "seconds": 0.9759864879999895,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.22928447265625,
+        "accuracy": 0.6308,
+        "error": 0.3692,
+        "seconds": 2.6339905319999843,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "loss": 0.31380859375,
+        "accuracy": 0.8974666666666666,
+        "error": 0.10253333333333337,
+        "seconds": 6.253392909000013,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.7776353515625,
+        "accuracy": 0.7536,
+        "error": 0.24639999999999995,
+        "seconds": 0.6455822190000617,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.32274638671875,
+        "accuracy": 0.6238,
+        "error": 0.3762,
+        "seconds": 1.6247299389999625,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "loss": 0.29616299913194444,
+        "accuracy": 0.9022888888888889,
+        "error": 0.09771111111111108,
+        "seconds": 7.63274386799992,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.78584228515625,
+        "accuracy": 0.7514,
+        "error": 0.24860000000000004,
+        "seconds": 0.8006359019999536,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.26253798828125,
+        "accuracy": 0.635,
+        "error": 0.365,
+        "seconds": 1.586363418000019,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 11,
+      "train": {
+        "loss": 0.27532606336805554,
+        "accuracy": 0.9094888888888889,
+        "error": 0.0905111111111111,
+        "seconds": 5.897362519000012,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.805924951171875,
+        "accuracy": 0.7538,
+        "error": 0.24619999999999997,
+        "seconds": 0.6746245279999812,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.28206171875,
+        "accuracy": 0.6428,
+        "error": 0.35719999999999996,
+        "seconds": 1.8187792759999866,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 12,
+      "train": {
+        "loss": 0.25662046440972225,
+        "accuracy": 0.9176666666666666,
+        "error": 0.08233333333333337,
+        "seconds": 7.451814280000008,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.817552978515625,
+        "accuracy": 0.7554,
+        "error": 0.24460000000000004,
+        "seconds": 0.6504403669999874,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.3478443359375,
+        "accuracy": 0.6322,
+        "error": 0.3678,
+        "seconds": 1.6059148230000346,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "loss": 0.2401698784722222,
+        "accuracy": 0.9228888888888889,
+        "error": 0.07711111111111113,
+        "seconds": 6.213933900000029,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.835212109375,
+        "accuracy": 0.7534,
+        "error": 0.24660000000000004,
+        "seconds": 1.009986798,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.30473212890625,
+        "accuracy": 0.6374,
+        "error": 0.36260000000000003,
+        "seconds": 2.619015632000014,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "loss": 0.22228463541666665,
+        "accuracy": 0.9299333333333333,
+        "error": 0.07006666666666672,
+        "seconds": 6.208671271999947,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.85319990234375,
+        "accuracy": 0.7498,
+        "error": 0.2502,
+        "seconds": 0.6653494870000713,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.357301171875,
+        "accuracy": 0.6396,
+        "error": 0.36040000000000005,
+        "seconds": 1.6482794260000446,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "loss": 0.20408921440972222,
+        "accuracy": 0.9370444444444445,
+        "error": 0.06295555555555554,
+        "seconds": 7.695049283000003,
+        "images": 45000,
+        "batches": 352
+      },
+      "clean_validation": {
+        "loss": 0.8824662109375,
+        "accuracy": 0.7494,
+        "error": 0.25060000000000004,
+        "seconds": 0.6551020670000298,
+        "images": 5000,
+        "batches": 40
+      },
+      "corrupted_validation": {
+        "loss": 1.400440625,
+        "accuracy": 0.64,
+        "error": 0.36,
+        "seconds": 1.5695639660000325,
+        "images": 5000,
+        "batches": 40
+      },
+      "environment": {
+        "python": "3.13.18",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "scipy": "1.16.3",
+        "gpu": "Tesla T4",
+        "cuda": "13.0"
+      }
+    }
+  ],
+  "updates": 5280,
+  "total_training_seconds": 99.54992005199995,
+  "total_validation_seconds": 38.92871487400021,
+  "final_checkpoint": "checkpoints/continuation_seed42_v2/A_clean/final.pt",
+  "checkpoint_reload_passed": true
+}

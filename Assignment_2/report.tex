@@ -1,0 +1,395 @@
+% Build from the repository root with: tectonic Assignment_2/report.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{1C3463}
+\definecolor{blue}{HTML}{294F97}
+\definecolor{grey}{HTML}{464C58}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=navy,citecolor=blue,
+ pdftitle={Image Classification under Noisy Conditions},
+ pdfauthor={e12603306},pdfsubject={Applied Deep Learning, Assignment 2}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grey}Image Classification under Noisy Conditions}
+\fancyhead[R]{\small\color{grey}Applied Deep Learning}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-13pt}{6pt}{\normalfont\Large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt}{4pt}{\normalfont\large\bfseries\color{navy}}}
+\makeatother
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\newcommand{\plot}[2][1]{\par\smallskip{\centering\includegraphics[width=#1\linewidth]{assignment2_results/#2}\par}}
+\newcommand{\figcap}[1]{\refstepcounter{figure}{\small\noindent\textbf{Figure \thefigure.} #1\par}\smallskip}
+\newcommand{\tabcap}[1]{\par\smallskip\refstepcounter{table}{\small\noindent\textbf{Table \thetable.} #1\par}\nopagebreak}
+\newenvironment{results}[1]{\begingroup\small\noindent
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule}
+ {\bottomrule\end{tabular*}\par\endgroup\smallskip}
+\newcommand{\best}[1]{\textbf{#1}}
+\begin{document}
+\thispagestyle{first}
+{\centering
+ {\LARGE\bfseries\color{navy} Image Classification under Noisy Conditions\par}
+ \vspace{3pt}
+ {\large Random and progressive augmentation on CIFAR-10\par}
+ \vspace{7pt}
+ Applied Deep Learning \quad $\cdot$ \quad Assignment 2, Bring Your Own Method \quad $\cdot$ \quad e12603306\par}
+\vspace{5pt}
+\begin{abstract}
+I trained a convolutional neural network on CIFAR-10 and compared two ways of introducing noise and blur during training. Both networks saw the same images. I varied the severity at random for one network and increased it progressively for the other. Averaged over three runs, they classified 72.45\% and 72.38\% of the noisy and blurred test images correctly, respectively, compared with 63.26\% for a network that continued training on clean images. The progressive schedule performed better at the highest severity in all three runs, but it also gave the lowest accuracy on clean images.
+\end{abstract}
+
+\section{Introduction}
+
+At my home university in Barcelona, I worked on a licence plate recognition project for a Computer Vision course. We could only use traditional image processing techniques. When I chose this project, I had studied the theory behind neural networks, but I had never trained one myself. I wanted to compare the two approaches on a problem where I could also study the effect of image quality.
+
+I was particularly interested in the order in which the network sees the training images. If a car is difficult to recognise because it is very blurry, would it help to train the network on slightly blurred images of that car first? This is a simple application of curriculum learning [3]. In my experiment, I used the severity of the corruption as a measure of difficulty.
+
+I expected training with noise and blur to improve accuracy on similar images. I was less sure whether the order would make a difference, or whether the improvement would extend to other types of corruption. I also trained a classifier using hand-crafted features so I could compare it with the network on the same images.
+
+\section{Data preparation}
+
+\subsection{Training, validation and test sets}
+
+CIFAR-10 [1] contains 60,000 colour images of $32\times32$ pixels, divided equally among ten classes. I set aside 500 images of each class from the official training set for validation. I used seed 42 for this split and kept the same images in each partition throughout the project.
+
+\tabcap{Distribution of the CIFAR-10 images.}
+\begin{results}{lrrl}
+Partition & Images & Per class & Use in the experiment\\\midrule
+Training & 45,000 & 4,500 & Training and RGB statistics\\
+Validation & 5,000 & 500 & Model selection and validation\\
+Test & 10,000 & 1,000 & Final evaluation\\
+\end{results}
+
+\subsection{Corrupted images}
+
+I generated the corruptions for training and validation myself. For testing, I used CIFAR-10-C [5, 6], which contains corrupted versions of the official CIFAR-10 test images.
+
+I refer to Gaussian noise and blur as familiar corruptions because I used them during training. I reserved the three unseen types (fog, JPEG compression and pixelation) for testing. The test images themselves were new to all the classifiers.
+
+\newpage
+\section{Classification methods}
+
+\subsection{HOG and linear SVM}
+
+For the traditional classifier, I extracted Histograms of Oriented Gradients (HOG) [2] from the clean RGB images. I chose HOG because it describes the image through local changes in intensity. I was interested in how well these features would hold up when blur softened the edges or noise introduced new gradients.
+
+I used nine orientations and divided each image into $4\times4$ pixel cells. I normalised overlapping blocks of $2\times2$ cells using L2-Hys. This gave me $7\times7\times2\times2\times9=1{,}764$ features per image.
+
+In notebook 04 I tried three values of the regularisation parameter $C$ of a linear support vector machine (SVM). I selected $C=0.1$ for the test evaluation because it gave the highest clean validation accuracy (55.30\%). In Section 7.4 I repeat the comparison with larger cells.
+
+\subsection{Convolutional neural network}
+
+I trained a small convolutional neural network (CNN) from scratch. I scaled the pixel values to $[0,1]$ and normalised the three colour channels using the means and standard deviations of the 45,000 training images.
+
+The network has three convolutional blocks with 32, 64 and 128 output channels. Each block consists of a padded $3\times3$ convolution, a ReLU activation and $2\times2$ max pooling. After the last block, I flattened the $128\times4\times4$ output and passed the resulting 2,048 values to a linear layer with one output per class. The network has 113,738 trainable parameters.
+
+\subsection{Initial training and checkpoint selection}
+
+I trained the CNN on clean images for 30 epochs using cross-entropy loss, Adam, a learning rate of 0.001 and batches of 128 images. I saved the weights and optimiser state from the epoch with the lowest validation loss. I first trained the network with seed 42 and later repeated the experiment with seeds 123 and 456.
+
+\plot{results/07_replication/shared_loss.png}
+\figcap{Training and validation loss on clean images. The vertical lines mark the checkpoints I used for the next stage of training, at epochs 5, 6 and 6, respectively.}
+
+With seed 42, the network classified 98.05\% of the training images correctly by epoch 30. By then the validation loss had risen from 0.7543 at epoch 5 to 1.9432. The other two runs showed a similar tendency to overfit.
+
+In notebook 02 I set an initial target of at most 40\% classification error on the clean validation set. At the selected epochs, the percentages of misclassified images were 25.32\%, 25.42\% and 24.98\%, respectively.
+
+\newpage
+\section{Experimental design}
+
+\subsection{Image corruptions}
+
+I used Gaussian noise and Gaussian blur because they affect the images in quite different ways. In Figure 2, the noise is particularly visible in the background of the first image. With blur, it becomes harder to distinguish the outline of the car and its wheels.
+
+\plot[.68]{reports/eda/corruption_preview.png}
+\figcap{Two CIFAR-10 training images with Gaussian noise and Gaussian blur. The first column shows the original images. Severity increases from left to right in the remaining columns.}
+
+For noise, I used standard deviations of 0.04, 0.06, 0.08, 0.09 and 0.10 on a scale from 0 to 1. For blur, the standard deviations of the Gaussian filter were 0.4, 0.6, 0.7, 0.8 and 1.0 pixels. I applied the corruption before normalising the colour channels.
+
+\subsection{Training schedules}
+
+I made three copies of the CNN and its Adam state at the selected epoch. I reduced the learning rate to 0.0003 and continued training each copy for 15 epochs with the same batch size. I used the final weights in all three cases, after 5,280 updates per model.
+
+\tabcap{Training strategies after the initial training on clean images.}
+\begin{results}{ll}
+Branch & Training images\\\midrule
+A \quad Clean & Original images throughout the 15 epochs\\
+B \quad Random & Five severity levels in a random order for each image\\
+C \quad Progressive & Three consecutive epochs at each level, from 1 to 5\\
+\end{results}
+
+I included A to measure how much the CNN would improve simply by training for longer. For B and C, I wanted to rule out the possibility that one of them happened to see more difficult examples.
+
+Each training image appeared three times at each severity. For each of the three repetitions I assigned noise to half the images of each class and blur to the other half. For instance, if I assigned blur to an image in the first repetition, I blurred it at all five levels in that repetition. For B, I shuffled the levels separately for each image and repetition. For C, I used them in increasing order.
+
+I also used the image index, repetition and severity to seed the noise generator. This way, when B and C saw the same noisy example, even the individual pixel values were identical. Both models saw 67,500 examples of each combination of corruption and severity. I kept the order of the underlying CIFAR-10 images the same for A, B and C.
+\newpage
+\subsection{Evaluation protocol}
+
+I calculated classification error as the number of incorrect predictions divided by the number of images. I report accuracy as a percentage and differences in accuracy in percentage points (pp). My main comparison was the difference between C and B in mean accuracy on Gaussian noise and blur. In the proposal I had set no numerical target for this improvement.
+
+For validation I generated one corrupted version of each of the 5,000 images. I used 50 images per class for each combination of type and severity. For testing, CIFAR-10-C provides all five severity levels of each corruption for every test image. I checked the order of the labels against CIFAR-10 and gave each condition the same weight. Each classifier therefore made 10,000 predictions on clean images, 100,000 on familiar corruptions and 150,000 on unseen corruptions.
+
+\section{Results}
+
+\subsection{Comparison of the five classifiers}
+
+\tabcap{Test accuracy with seed 42. The familiar column averages noise and blur. I kept three decimal places in this column because of the small difference between B and C.}
+\begin{results}{lrrrrr}
+Test accuracy (\%) & Clean & Noise & Blur & Familiar & Unseen\\\midrule
+HOG + SVM & 55.35 & 23.39 & 50.80 & 37.093 & 49.35\\
+Shared CNN & 74.15 & 60.89 & 63.97 & 62.429 & 68.14\\
+A \quad Clean & \best{74.95} & 62.42 & 64.87 & 63.645 & 69.19\\
+B \quad Random & 73.75 & 72.12 & \best{71.80} & 71.960 & \best{70.37}\\
+C \quad Progressive & 72.56 & \best{72.20} & 71.75 & \best{71.974} & 69.67\\
+\end{results}
+
+The CNN trained on clean images already outperformed HOG + SVM by 18.80 pp on the clean test set. The largest difference was on noisy images, where the SVM classified fewer than one in four correctly. Its accuracy on blurred images was much closer to its clean accuracy.
+
+Continuing to train on clean images improved accuracy on noise and blur by 1.216 pp. Introducing the corruptions during training added a further 8.315 pp for B and 8.329 pp for C. Out of 100,000 noisy and blurred images, C classified only 14 more correctly than B.
+
+\subsection{Paired comparison of test predictions}
+
+The ten noisy and blurred versions of a test image all show the same object. To account for this, I drew 2,000 bootstrap samples of the 10,000 original image indices with replacement. Each time I sampled an image, I included all ten versions and the predictions of all five classifiers.
+
+\tabcap{Paired differences in test accuracy on Gaussian noise and blur, with 95\% percentile bootstrap intervals for seed 42.}
+\begin{results}{lrr}
+Comparison on noise and blur & Difference (pp) & 95\% interval (pp)\\\midrule
+Shared CNN minus HOG + SVM & $+25.336$ & $[+24.63,\ +26.06]$\\
+A minus shared CNN & $+1.216$ & $[+0.75,\ +1.66]$\\
+B minus A & $+8.315$ & $[+7.81,\ +8.79]$\\
+C minus A & $+8.329$ & $[+7.82,\ +8.85]$\\
+C minus B & $+0.014$ & $[-0.25,\ +0.28]$\\
+\end{results}
+
+The interval for C minus B includes zero. A small advantage for either schedule would be consistent with these results. The intervals only account for the choice of test images. To see how much the result depended on the training run, I repeated the experiment.
+
+\newpage
+\subsection{Results across training seeds}
+
+I repeated the initial training and all three continuations with seeds 123 and 456. I changed the initial weights and the order of the training batches, keeping the data split, the corruption assignments (seed 314) and the validation images (seed 2718) fixed. I included the original run with seed 42 in the averages.
+
+\tabcap{Mean test accuracy and sample standard deviation over the three training runs.}
+\begin{results}{lrrr}
+Model & Clean (\%) & Familiar (\%) & Unseen (\%)\\\midrule
+Shared CNN & $74.43\pm0.26$ & $62.37\pm0.33$ & $68.00\pm0.76$\\
+A \quad Clean & $75.56\pm0.57$ & $63.26\pm0.46$ & $69.04\pm0.14$\\
+B \quad Random & $74.81\pm0.99$ & $72.45\pm0.42$ & $70.82\pm0.42$\\
+C \quad Progressive & $73.13\pm0.60$ & $72.38\pm0.36$ & $70.07\pm0.35$\\
+\end{results}
+
+On average, the error on noise and blur fell from 36.74\% for A to 27.55\% for B, a relative reduction of 25.0\%. The two augmentation schedules again gave very similar results overall. On clean images, however, B performed better than C in every run.
+
+\tabcap{Accuracy differences calculated within each training run. Positive values favour the first model in each row. I calculated the means before rounding.}
+\begin{results}{lrrrr}
+Accuracy difference (pp) & Seed 42 & Seed 123 & Seed 456 & Mean\\\midrule
+A minus shared, familiar & $+1.216$ & $+0.078$ & $+1.378$ & $+0.891$\\
+B minus A, familiar & $+8.315$ & $+9.972$ & $+9.290$ & $+9.192$\\
+C minus A, familiar & $+8.329$ & $+9.916$ & $+9.128$ & $+9.124$\\
+C minus B, familiar & $+0.014$ & $-0.056$ & $-0.162$ & $-0.068$\\
+C minus B, familiar levels 4--5 & $+0.578$ & $+0.352$ & $+0.528$ & $+0.486$\\
+C minus B, clean & $-1.190$ & $-1.210$ & $-2.650$ & $-1.683$\\
+C minus B, unseen & $-0.701$ & $-0.555$ & $-0.984$ & $-0.747$\\
+\end{results}
+
+\subsection{Effect of corruption severity}
+
+\plot{results/07_replication/severity.png}
+\figcap{Mean test accuracy by severity for familiar and unseen corruptions. The error bars show the sample standard deviation across the three runs.}
+
+As the severity increased, training with corruptions made a larger difference. At level 1, A classified 73.90\% of the noisy and blurred images correctly, compared with 74.61\% for B. At level 5, the corresponding accuracies were 52.67\% and 70.10\%.
+
+\newpage
+The curves for B and C in Figure 3 were so close that I found it difficult to compare the two schedules directly. I therefore plotted the difference in accuracy for each training run.
+
+\plot{results/07_replication/paired_severity.png}
+\figcap{Progressive minus random accuracy (C minus B) at each severity. Each line corresponds to one training seed.}
+
+On noise and blur, B was ahead by 1.15 pp on average at level 1, whereas C was ahead by 0.77 pp at level 5. All three runs showed this change in order. I first looked at levels 4 and 5 together after seeing the results for seed 42, so I consider this part of the analysis exploratory.
+
+\subsection{Generalisation to unseen corruptions}
+
+Work on data augmentation such as AugMix [4] made me interested in whether training on one type of degradation could help with others. I obtained quite different results for the three corruptions I had left out of training.
+
+\tabcap{Test accuracy on unseen corruptions, averaged over five severities and three seeds.}
+\begin{results}{lrrrrr}
+Unseen type & A (\%) & B (\%) & C (\%) & B $-$ A (pp) & C $-$ A (pp)\\\midrule
+Fog & 61.61 & 66.07 & \best{66.58} & $+4.46$ & $+4.98$\\
+JPEG compression & 73.08 & \best{73.10} & 71.61 & $+0.02$ & $-1.47$\\
+Pixelation & 72.45 & \best{73.28} & 72.01 & $+0.83$ & $-0.44$\\
+Mean & 69.04 & \best{70.82} & 70.07 & $+1.77$ & $+1.02$\\
+\end{results}
+
+Most of the improvement came from fog. On JPEG compression, A and B were practically tied, and C performed worse than A. For pixelation, only B improved on A. Even when I restricted the comparison to levels 4 and 5, B outperformed C on average over the three unseen types in each run.
+
+\subsection{Clean accuracy and robustness}
+
+One measure I considered was the drop in accuracy between clean and corrupted images. For example, with seed 42, accuracy fell by 1.79 pp for B and only 0.59 pp for C on noise and blur. Taken on its own, this difference suggested that C was more robust.
+
+Looking again at Table 3, C made 119 more mistakes than B on the 10,000 clean images. This accounts for almost the entire difference between the two drops in accuracy. I therefore compared the clean and corrupted accuracies separately when deciding which model I would use.
+
+\newpage
+\subsection{Class-level error analysis}
+
+When I compared the confusion matrices for seed 42, I noticed that B recognised more dogs than A, but fewer cats. To see how often the models confused the two, I counted the errors across all five levels of noise and blur. This gave me ten predictions per image and 10,000 predictions per class.
+
+\tabcap{Recall and misclassifications for cats and dogs on Gaussian noise and blur, with seed 42.}
+\begin{results}{lrrrr}
+Model & Cat recall & Dog recall & Cats as dogs & Dogs as cats\\\midrule
+A \quad Clean & 53.26\% & 49.80\% & 1,128 & 2,177\\
+B \quad Random & 47.21\% & 68.04\% & 2,198 & 1,112\\
+C \quad Progressive & 49.26\% & 62.75\% & 1,737 & 1,282\\
+\end{results}
+
+Compared with A, B correctly classified 1,824 more images of dogs but 605 fewer images of cats. The number of cats it misclassified as dogs nearly doubled, from 1,128 to 2,198. In the opposite direction, the number of dogs classified as cats fell from 2,177 to 1,112.
+
+\subsection{Individual predictions}
+
+I also looked at examples where B and C disagreed on the same image. I used the highest severity for each of the three unseen corruptions and selected the examples by test index.
+
+\plot[.74]{results/06_unseen/unseen_examples.png}
+\figcap{Examples from the unseen corruptions at severity 5. For each row I selected the first image on which both B and C were correct, the first on which only B was correct and the first on which only C was correct.}
+
+The two compressed images of dogs in the middle row are a good example. On image 12, B recognised the dog and C predicted a frog. On image 33, C recognised the dog and B predicted a cat. Although B had higher average accuracy on JPEG compression, there were still images that only C classified correctly.
+\newpage
+\section{Optimisation of training duration}
+
+\subsection{Validation procedure}
+
+When I looked at the learning curves for B, I noticed that its accuracy on the corrupted validation images increased from 62.56\% to 70.98\% in the first epoch. Over the next 14 epochs it only increased to 72.64\%. This made me wonder whether I could get similar results with fewer epochs and lose less accuracy on clean images.
+
+By then I had already seen the test results for the original experiment. For this reason I used only the validation set for this comparison. I kept the original 15-epoch runs for seed 42 and trained six more models from the same clean checkpoint.
+
+Stopping C after the first five epochs of the original schedule would have left out the three highest severity levels. Instead, I trained C for one, two or three epochs at each level, giving a total of 5, 10 or 15 epochs. For each duration I gave B the same set of corrupted images as C and trained A for the same number of updates.
+
+Before running the shorter experiments, I set a limit on how much clean accuracy I was willing to lose. To qualify, a model had to improve on A on corrupted images and lose at most 2 pp on clean images, compared with A at the same duration. Among the models that met both conditions, I chose the one with the highest corrupted validation accuracy, favouring the shorter run in case of a tie.
+
+\subsection{Validation results}
+
+\tabcap{Validation accuracy and training time for the nine schedules with seed 42. Each row uses the same 5,000 clean images and their fixed corrupted versions. Times exclude validation and checkpoint saving.}
+\begin{results}{lrrrrr}
+Branch & Epochs & Updates & Clean (\%) & Corrupted (\%) & Train time (s)\\\midrule
+A \quad Clean & 5 & 1,760 & 75.84 & 63.86 & 31.1\\
+ & 10 & 3,520 & 75.14 & 63.50 & 62.0\\
+ & 15 & 5,280 & 74.94 & 64.00 & 99.5\\\midrule
+B \quad Random & 5 & 1,760 & 75.04 & 72.40 & 82.7\\
+ & 10 & 3,520 & 74.48 & 72.18 & 162.3\\
+ & 15 & 5,280 & 74.76 & 72.64 & 246.5\\\midrule
+C \quad Progressive & \best{5} & 1,760 & \best{74.24} & \best{72.96} & \best{81.0}\\
+ & 10 & 3,520 & 74.22 & 72.60 & 159.8\\
+ & 15 & 5,280 & 73.10 & 72.70 & 246.2\\
+\end{results}
+
+The five-epoch progressive schedule gave the highest accuracy on corrupted validation images. Compared with A at five epochs, it gained 9.10 pp on corrupted images and lost 1.60 pp on clean images. B retained 0.80 pp more clean accuracy than C at the same duration, but scored 0.56 pp less on corrupted images.
+
+For C, reducing the duration from 15 epochs to five saved about two thirds of the training time and improved clean accuracy by 1.14 pp. The clean validation loss at the end of training exceeded its minimum by 0.074 in the short run and by 0.221 in the long run. This suggests that the shorter run also overfitted less.
+
+Since the loss in clean accuracy was within the two-point limit, I selected C at five epochs. Its advantage of 0.26 pp over C at 15 epochs amounts to just 13 more correct predictions on the corrupted validation images. I would need to repeat the shorter schedules with other seeds to see how stable this difference is.
+
+\newpage
+\section{Additional validation experiments}
+
+In notebook 09 I trained four more copies of the original clean CNN for 15 epochs. I kept seed 42 and the same initial Adam state. I evaluated all the changes in this section on the validation set only.
+
+\subsection{Reversing the curriculum}
+
+I reversed C's schedule, spending three epochs at each level from 5 down to 1. I also tried three variations of B, changing one setting at a time.
+
+\tabcap{Validation results at epoch 15. The last column gives the final clean validation loss minus the lowest clean validation loss during continued training.}
+\begin{results}{lrrr}
+Training schedule & Clean (\%) & Corrupted (\%) & Loss increase\\\midrule
+A \quad Clean & 74.94 & 64.00 & 0.169\\
+B \quad Random & 74.76 & 72.64 & 0.122\\
+C \quad Progressive & 73.10 & 72.70 & 0.221\\
+Reverse curriculum & 75.20 & 71.54 & 0.070\\
+B with 50\% clean images & 74.74 & 71.98 & 0.118\\
+B with weight decay & 74.54 & 72.58 & 0.118\\
+B with cosine learning rate & \best{75.50} & \best{73.20} & \best{0.030}\\
+\end{results}
+
+After three epochs the reverse model classified 72.24\% of the corrupted images correctly, compared with 66.72\% for C. At epoch 12 the difference was only 0.28 pp. During the last three epochs at level 1, the reverse model's accuracy on corrupted images fell from 72.50\% to 71.54\%.
+
+\plot{results/09_optional/learning_curves.png}
+\figcap{Validation loss on clean images and accuracy on noisy and blurred images during training.}
+
+Reversing the order gained 2.10 pp on clean images and lost 1.16 pp on corrupted images relative to C. I measured accuracy across all five levels together, so I cannot tell whether reversing the order also reversed the advantage at level 5.
+
+\subsection{Learning rate, regularisation and mixed training}
+
+I reduced Adam's learning rate from 0.0003 towards zero following a cosine schedule. Over the last three epochs the clean validation loss stayed close to 0.784, while B's rose to 0.877. With this change I gained 0.74 pp on clean images and 0.56 pp on corrupted images over B.
+
+A weight decay of 0.0001 made little difference. In a separate run I used each clean image with probability 0.5 in place of its corrupted version. Clean accuracy barely changed and corrupted accuracy fell by 0.66 pp.
+\newpage
+\subsection{CNN width}
+
+I doubled the number of filters in the three convolutional layers from 32, 64 and 128 to 64, 128 and 256. I kept the same pooling operations and number of layers. This increased the number of trainable parameters from 113,738 to 411,786.
+
+The wider network needed its own initial training. I trained it from scratch on clean images for 30 epochs and selected the checkpoint with the lowest validation loss. As with the original CNN for seed 42, this was epoch 5. I then continued training for 15 epochs using the random schedule from B.
+
+\tabcap{Validation accuracy before and after random augmentation. The first accuracy column refers to the selected clean checkpoint. Training time covers the 15 continuation epochs only.}
+\begin{results}{lrrrr}
+CNN & Initial clean (\%) & Final clean (\%) & Final corrupted (\%) & Time (s)\\\midrule
+Original & 74.68 & 74.76 & 72.64 & 246.5\\
+Wider & 76.18 & 76.14 & 74.32 & 240.2\\
+\end{results}
+
+The wider CNN finished 1.38 pp ahead on clean images and 1.68 pp ahead on corrupted images. It already had a 1.50 pp advantage on clean images before I introduced any corruptions. The two continuation times were similar on the T4 GPU, although one timing per model is too little to draw conclusions about their relative speed.
+
+I also noticed that the wider CNN reached 75.72\% corrupted validation accuracy at epoch 6 and finished at 74.32\%. Its clean validation loss rose by 0.354 from its minimum, compared with 0.122 for the original B. I kept the results at epoch 15 for both networks so they had the same training budget.
+
+\subsection{HOG cell size and SVM regularisation}
+
+In notebook 04 I had fixed the HOG cell size at $4\times4$ pixels. I wanted to check whether I could use a shorter descriptor without losing much accuracy. With $8\times8$ pixel cells, a CIFAR-10 image contains only four cells along each axis. Keeping the same nine orientations and overlapping $2\times2$ blocks gives $3\times3\times2\times2\times9=324$ features.
+
+I fitted three more linear SVMs with the larger cells and compared them with the three fits from notebook 04. All six converged.
+
+\tabcap{Clean validation accuracy for the six HOG and SVM configurations. The CPU fit time includes all three values of $C$ for each cell size and excludes feature extraction.}
+\begin{results}{lrrrrr}
+Cell size & Features & $C=0.01$ & $C=0.1$ & $C=1$ & Fit time (min)\\\midrule
+$4\times4$ & 1,764 & 54.64\% & \best{55.30\%} & 54.12\% & 13.31\\
+$8\times8$ & 324 & 51.02\% & 52.42\% & 52.76\% & 2.28\\
+\end{results}
+
+The shorter descriptor cut the total fit time from 13.31 to 2.28 minutes. Even so, its best accuracy was 2.54 pp below the result I had obtained in notebook 04. I would still choose $4\times4$ cells and $C=0.1$, the configuration I used for the test evaluation.
+
+\newpage
+\section{Discussion}
+
+My original question was whether it helped to start with the easier examples. With very blurry or noisy images the progressive schedule worked slightly better in all three test runs. With mild corruptions the order was reversed. Averaging over the five levels almost completely cancelled out these differences.
+
+I wondered whether C had simply adapted to the images it saw most recently. When I reversed the curriculum, the two runs were very close on corrupted validation images just before the last change in severity. By the end, the model that finished with mild corruptions did better on clean images and worse on corrupted ones. The last few epochs seem to matter, but I still cannot separate their effect from that of starting with easier examples.
+
+All three main runs shared one split, one architecture and the same corruption assignments. I also compared several alternatives using the same validation images and seed 42. A difference of half a percentage point on this set represents just 25 images. I would repeat the most promising changes with more seeds before adopting them.
+
+\subsection{Training time and reproducibility}
+
+I used Google Colab with Python 3.13.18, PyTorch 2.14.1 and torchvision 0.29.1. On Tesla T4 GPUs, initial training took 11.75 minutes across the three seeds. The nine 15-epoch continuations took 30.07 minutes and the six shorter runs took 9.65 minutes. The four new runs in Table 10 took 14.74 minutes in total. Both training stages of the wider CNN together took 7.21 minutes.
+
+Notebooks 01--04 cover data preparation and training, 05--07 the test evaluation and replications, and 08--09 the validation experiments. The README gives the execution instructions and active work hours.
+
+\section{Conclusions}
+
+The CNN outperformed HOG + SVM on clean images and on all five corruption types. Training the CNN on noisy and blurred images improved its accuracy on those corruptions by about nine percentage points compared with continuing to train on clean images.
+
+Of the models I evaluated on the test sets, I would choose B for a mixture of clean and degraded images. It performed about as well as C on noise and blur and gained 1.68 pp on clean images and 0.75 pp on unseen corruptions on average. Most of the improvement over A on unseen corruptions came from fog.
+
+On the validation set, five progressive epochs gave similar results to the longer schedules. With the original CNN and 15 epochs, the cosine learning rate improved both accuracies over B. The wider CNN achieved the highest validation scores, although it also showed more signs of overfitting.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+{\small\setlength{\parskip}{5pt}
+\newcommand{\entry}[2]{\par\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{\textbf{[#1]}}#2\par}
+\entry{1}{A. Krizhevsky (2009). \href{https://www.cs.toronto.edu/~kriz/cifar.html}{Learning Multiple Layers of Features from Tiny Images}. CIFAR-10 dataset, University of Toronto.}
+\entry{2}{N. Dalal and B. Triggs (2005). \href{https://doi.org/10.1109/CVPR.2005.177}{Histograms of Oriented Gradients for Human Detection}. CVPR.}
+\entry{3}{Y. Bengio, J. Louradour, R. Collobert and J. Weston (2009). \href{https://doi.org/10.1145/1553374.1553380}{Curriculum Learning}. ICML.}
+\entry{4}{D. Hendrycks et al. (2020). \href{https://arxiv.org/abs/1912.02781}{AugMix: A Simple Data Processing Method to Improve Robustness and Uncertainty}. ICLR.}
+\entry{5}{D. Hendrycks and T. Dietterich (2019). \href{https://arxiv.org/abs/1903.12261}{Benchmarking Neural Network Robustness to Common Corruptions and Perturbations}. ICLR.}
+\entry{6}{D. Hendrycks and T. Dietterich. \href{https://doi.org/10.5281/zenodo.2535967}{CIFAR-10-C}. Zenodo, record 2535967.}
+}
+\end{document}

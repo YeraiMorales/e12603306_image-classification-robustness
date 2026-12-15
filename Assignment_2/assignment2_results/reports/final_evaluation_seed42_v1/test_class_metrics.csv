@@ -1,0 +1,201 @@
+model_key,model,class_id,class,condition_group,images,correct,accuracy,error
+hog_svm,HOG + SVM,0,airplane,clean,1000,614,0.614,0.386
+hog_svm,HOG + SVM,0,airplane,gaussian_noise,5000,91,0.0182,0.9818
+hog_svm,HOG + SVM,0,airplane,gaussian_blur,5000,3131,0.6262,0.3738
+hog_svm,HOG + SVM,0,airplane,mean_corrupted,10000,3222,0.3222,0.6778
+hog_svm,HOG + SVM,1,automobile,clean,1000,720,0.72,0.28
+hog_svm,HOG + SVM,1,automobile,gaussian_noise,5000,901,0.1802,0.8198
+hog_svm,HOG + SVM,1,automobile,gaussian_blur,5000,3621,0.7242,0.27580000000000005
+hog_svm,HOG + SVM,1,automobile,mean_corrupted,10000,4522,0.4522,0.5478000000000001
+hog_svm,HOG + SVM,2,bird,clean,1000,370,0.37,0.63
+hog_svm,HOG + SVM,2,bird,gaussian_noise,5000,317,0.0634,0.9366
+hog_svm,HOG + SVM,2,bird,gaussian_blur,5000,2191,0.4382,0.5618000000000001
+hog_svm,HOG + SVM,2,bird,mean_corrupted,10000,2508,0.2508,0.7492
+hog_svm,HOG + SVM,3,cat,clean,1000,282,0.282,0.718
+hog_svm,HOG + SVM,3,cat,gaussian_noise,5000,140,0.028,0.972
+hog_svm,HOG + SVM,3,cat,gaussian_blur,5000,1622,0.3244,0.6756
+hog_svm,HOG + SVM,3,cat,mean_corrupted,10000,1762,0.1762,0.8238
+hog_svm,HOG + SVM,4,deer,clean,1000,484,0.484,0.516
+hog_svm,HOG + SVM,4,deer,gaussian_noise,5000,2692,0.5384,0.4616
+hog_svm,HOG + SVM,4,deer,gaussian_blur,5000,1559,0.3118,0.6881999999999999
+hog_svm,HOG + SVM,4,deer,mean_corrupted,10000,4251,0.4251,0.5749
+hog_svm,HOG + SVM,5,dog,clean,1000,396,0.396,0.604
+hog_svm,HOG + SVM,5,dog,gaussian_noise,5000,479,0.0958,0.9042
+hog_svm,HOG + SVM,5,dog,gaussian_blur,5000,2011,0.4022,0.5978
+hog_svm,HOG + SVM,5,dog,mean_corrupted,10000,2490,0.249,0.751
+hog_svm,HOG + SVM,6,frog,clean,1000,709,0.709,0.29100000000000004
+hog_svm,HOG + SVM,6,frog,gaussian_noise,5000,4199,0.8398,0.1602
+hog_svm,HOG + SVM,6,frog,gaussian_blur,5000,2635,0.527,0.473
+hog_svm,HOG + SVM,6,frog,mean_corrupted,10000,6834,0.6834,0.3166
+hog_svm,HOG + SVM,7,horse,clean,1000,615,0.615,0.385
+hog_svm,HOG + SVM,7,horse,gaussian_noise,5000,988,0.1976,0.8024
+hog_svm,HOG + SVM,7,horse,gaussian_blur,5000,2875,0.575,0.42500000000000004
+hog_svm,HOG + SVM,7,horse,mean_corrupted,10000,3863,0.3863,0.6137
+hog_svm,HOG + SVM,8,ship,clean,1000,648,0.648,0.352
+hog_svm,HOG + SVM,8,ship,gaussian_noise,5000,598,0.1196,0.8804
+hog_svm,HOG + SVM,8,ship,gaussian_blur,5000,3073,0.6146,0.38539999999999996
+hog_svm,HOG + SVM,8,ship,mean_corrupted,10000,3671,0.3671,0.6329
+hog_svm,HOG + SVM,9,truck,clean,1000,697,0.697,0.30300000000000005
+hog_svm,HOG + SVM,9,truck,gaussian_noise,5000,1288,0.2576,0.7424
+hog_svm,HOG + SVM,9,truck,gaussian_blur,5000,2682,0.5364,0.4636
+hog_svm,HOG + SVM,9,truck,mean_corrupted,10000,3970,0.397,0.603
+shared_cnn,Shared CNN,0,airplane,clean,1000,784,0.784,0.21599999999999997
+shared_cnn,Shared CNN,0,airplane,gaussian_noise,5000,2593,0.5186,0.48140000000000005
+shared_cnn,Shared CNN,0,airplane,gaussian_blur,5000,3536,0.7072,0.29279999999999995
+shared_cnn,Shared CNN,0,airplane,mean_corrupted,10000,6129,0.6129,0.3871
+shared_cnn,Shared CNN,1,automobile,clean,1000,824,0.824,0.17600000000000005
+shared_cnn,Shared CNN,1,automobile,gaussian_noise,5000,3632,0.7264,0.27359999999999995
+shared_cnn,Shared CNN,1,automobile,gaussian_blur,5000,3156,0.6312,0.3688
+shared_cnn,Shared CNN,1,automobile,mean_corrupted,10000,6788,0.6788,0.32120000000000004
+shared_cnn,Shared CNN,2,bird,clean,1000,609,0.609,0.391
+shared_cnn,Shared CNN,2,bird,gaussian_noise,5000,2078,0.4156,0.5844
+shared_cnn,Shared CNN,2,bird,gaussian_blur,5000,2806,0.5612,0.43879999999999997
+shared_cnn,Shared CNN,2,bird,mean_corrupted,10000,4884,0.4884,0.5116
+shared_cnn,Shared CNN,3,cat,clean,1000,456,0.456,0.544
+shared_cnn,Shared CNN,3,cat,gaussian_noise,5000,1355,0.271,0.729
+shared_cnn,Shared CNN,3,cat,gaussian_blur,5000,2564,0.5128,0.48719999999999997
+shared_cnn,Shared CNN,3,cat,mean_corrupted,10000,3919,0.3919,0.6081
+shared_cnn,Shared CNN,4,deer,clean,1000,711,0.711,0.28900000000000003
+shared_cnn,Shared CNN,4,deer,gaussian_noise,5000,2899,0.5798,0.4202
+shared_cnn,Shared CNN,4,deer,gaussian_blur,5000,3113,0.6226,0.37739999999999996
+shared_cnn,Shared CNN,4,deer,mean_corrupted,10000,6012,0.6012,0.39880000000000004
+shared_cnn,Shared CNN,5,dog,clean,1000,687,0.687,0.31299999999999994
+shared_cnn,Shared CNN,5,dog,gaussian_noise,5000,2003,0.4006,0.5993999999999999
+shared_cnn,Shared CNN,5,dog,gaussian_blur,5000,3520,0.704,0.29600000000000004
+shared_cnn,Shared CNN,5,dog,mean_corrupted,10000,5523,0.5523,0.4477
+shared_cnn,Shared CNN,6,frog,clean,1000,865,0.865,0.135
+shared_cnn,Shared CNN,6,frog,gaussian_noise,5000,4757,0.9514,0.04859999999999998
+shared_cnn,Shared CNN,6,frog,gaussian_blur,5000,2701,0.5402,0.4598
+shared_cnn,Shared CNN,6,frog,mean_corrupted,10000,7458,0.7458,0.2542
+shared_cnn,Shared CNN,7,horse,clean,1000,808,0.808,0.19199999999999995
+shared_cnn,Shared CNN,7,horse,gaussian_noise,5000,3476,0.6952,0.30479999999999996
+shared_cnn,Shared CNN,7,horse,gaussian_blur,5000,3171,0.6342,0.3658
+shared_cnn,Shared CNN,7,horse,mean_corrupted,10000,6647,0.6647,0.33530000000000004
+shared_cnn,Shared CNN,8,ship,clean,1000,848,0.848,0.15200000000000002
+shared_cnn,Shared CNN,8,ship,gaussian_noise,5000,3419,0.6838,0.31620000000000004
+shared_cnn,Shared CNN,8,ship,gaussian_blur,5000,4241,0.8482,0.15180000000000005
+shared_cnn,Shared CNN,8,ship,mean_corrupted,10000,7660,0.766,0.23399999999999999
+shared_cnn,Shared CNN,9,truck,clean,1000,823,0.823,0.17700000000000005
+shared_cnn,Shared CNN,9,truck,gaussian_noise,5000,4232,0.8464,0.15359999999999996
+shared_cnn,Shared CNN,9,truck,gaussian_blur,5000,3177,0.6354,0.36460000000000004
+shared_cnn,Shared CNN,9,truck,mean_corrupted,10000,7409,0.7409,0.2591
+A_clean,A — Clean,0,airplane,clean,1000,837,0.837,0.16300000000000003
+A_clean,A — Clean,0,airplane,gaussian_noise,5000,3036,0.6072,0.39280000000000004
+A_clean,A — Clean,0,airplane,gaussian_blur,5000,3729,0.7458,0.2542
+A_clean,A — Clean,0,airplane,mean_corrupted,10000,6765,0.6765,0.3235
+A_clean,A — Clean,1,automobile,clean,1000,869,0.869,0.131
+A_clean,A — Clean,1,automobile,gaussian_noise,5000,3855,0.771,0.22899999999999998
+A_clean,A — Clean,1,automobile,gaussian_blur,5000,3446,0.6892,0.31079999999999997
+A_clean,A — Clean,1,automobile,mean_corrupted,10000,7301,0.7301,0.26990000000000003
+A_clean,A — Clean,2,bird,clean,1000,615,0.615,0.385
+A_clean,A — Clean,2,bird,gaussian_noise,5000,2144,0.4288,0.5711999999999999
+A_clean,A — Clean,2,bird,gaussian_blur,5000,3075,0.615,0.385
+A_clean,A — Clean,2,bird,mean_corrupted,10000,5219,0.5219,0.47809999999999997
+A_clean,A — Clean,3,cat,clean,1000,584,0.584,0.41600000000000004
+A_clean,A — Clean,3,cat,gaussian_noise,5000,2044,0.4088,0.5912
+A_clean,A — Clean,3,cat,gaussian_blur,5000,3282,0.6564,0.3436
+A_clean,A — Clean,3,cat,mean_corrupted,10000,5326,0.5326,0.46740000000000004
+A_clean,A — Clean,4,deer,clean,1000,711,0.711,0.28900000000000003
+A_clean,A — Clean,4,deer,gaussian_noise,5000,3224,0.6448,0.35519999999999996
+A_clean,A — Clean,4,deer,gaussian_blur,5000,2918,0.5836,0.4164
+A_clean,A — Clean,4,deer,mean_corrupted,10000,6142,0.6142,0.38580000000000003
+A_clean,A — Clean,5,dog,clean,1000,646,0.646,0.354
+A_clean,A — Clean,5,dog,gaussian_noise,5000,1884,0.3768,0.6232
+A_clean,A — Clean,5,dog,gaussian_blur,5000,3096,0.6192,0.3808
+A_clean,A — Clean,5,dog,mean_corrupted,10000,4980,0.498,0.502
+A_clean,A — Clean,6,frog,clean,1000,847,0.847,0.15300000000000002
+A_clean,A — Clean,6,frog,gaussian_noise,5000,4669,0.9338,0.06620000000000004
+A_clean,A — Clean,6,frog,gaussian_blur,5000,2645,0.529,0.471
+A_clean,A — Clean,6,frog,mean_corrupted,10000,7314,0.7314,0.26859999999999995
+A_clean,A — Clean,7,horse,clean,1000,767,0.767,0.23299999999999998
+A_clean,A — Clean,7,horse,gaussian_noise,5000,2988,0.5976,0.4024
+A_clean,A — Clean,7,horse,gaussian_blur,5000,2939,0.5878,0.4122
+A_clean,A — Clean,7,horse,mean_corrupted,10000,5927,0.5927,0.4073
+A_clean,A — Clean,8,ship,clean,1000,817,0.817,0.18300000000000005
+A_clean,A — Clean,8,ship,gaussian_noise,5000,3267,0.6534,0.3466
+A_clean,A — Clean,8,ship,gaussian_blur,5000,4013,0.8026,0.19740000000000002
+A_clean,A — Clean,8,ship,mean_corrupted,10000,7280,0.728,0.272
+A_clean,A — Clean,9,truck,clean,1000,802,0.802,0.19799999999999995
+A_clean,A — Clean,9,truck,gaussian_noise,5000,4100,0.82,0.18000000000000005
+A_clean,A — Clean,9,truck,gaussian_blur,5000,3291,0.6582,0.3418
+A_clean,A — Clean,9,truck,mean_corrupted,10000,7391,0.7391,0.2609
+B_random,B — Random,0,airplane,clean,1000,857,0.857,0.14300000000000002
+B_random,B — Random,0,airplane,gaussian_noise,5000,4180,0.836,0.16400000000000003
+B_random,B — Random,0,airplane,gaussian_blur,5000,4143,0.8286,0.1714
+B_random,B — Random,0,airplane,mean_corrupted,10000,8323,0.8323,0.16769999999999996
+B_random,B — Random,1,automobile,clean,1000,876,0.876,0.124
+B_random,B — Random,1,automobile,gaussian_noise,5000,4252,0.8504,0.14959999999999996
+B_random,B — Random,1,automobile,gaussian_blur,5000,4198,0.8396,0.1604
+B_random,B — Random,1,automobile,mean_corrupted,10000,8450,0.845,0.15500000000000003
+B_random,B — Random,2,bird,clean,1000,558,0.558,0.44199999999999995
+B_random,B — Random,2,bird,gaussian_noise,5000,2696,0.5392,0.4608
+B_random,B — Random,2,bird,gaussian_blur,5000,2789,0.5578,0.44220000000000004
+B_random,B — Random,2,bird,mean_corrupted,10000,5485,0.5485,0.4515
+B_random,B — Random,3,cat,clean,1000,466,0.466,0.534
+B_random,B — Random,3,cat,gaussian_noise,5000,2298,0.4596,0.5404
+B_random,B — Random,3,cat,gaussian_blur,5000,2423,0.4846,0.5154000000000001
+B_random,B — Random,3,cat,mean_corrupted,10000,4721,0.4721,0.5279
+B_random,B — Random,4,deer,clean,1000,656,0.656,0.344
+B_random,B — Random,4,deer,gaussian_noise,5000,3269,0.6538,0.34619999999999995
+B_random,B — Random,4,deer,gaussian_blur,5000,3187,0.6374,0.36260000000000003
+B_random,B — Random,4,deer,mean_corrupted,10000,6456,0.6456,0.35440000000000005
+B_random,B — Random,5,dog,clean,1000,684,0.684,0.31599999999999995
+B_random,B — Random,5,dog,gaussian_noise,5000,3423,0.6846,0.3154
+B_random,B — Random,5,dog,gaussian_blur,5000,3381,0.6762,0.3238
+B_random,B — Random,5,dog,mean_corrupted,10000,6804,0.6804,0.3196
+B_random,B — Random,6,frog,clean,1000,866,0.866,0.134
+B_random,B — Random,6,frog,gaussian_noise,5000,4232,0.8464,0.15359999999999996
+B_random,B — Random,6,frog,gaussian_blur,5000,4141,0.8282,0.17179999999999995
+B_random,B — Random,6,frog,mean_corrupted,10000,8373,0.8373,0.16269999999999996
+B_random,B — Random,7,horse,clean,1000,811,0.811,0.18899999999999995
+B_random,B — Random,7,horse,gaussian_noise,5000,3896,0.7792,0.2208
+B_random,B — Random,7,horse,gaussian_blur,5000,3871,0.7742,0.2258
+B_random,B — Random,7,horse,mean_corrupted,10000,7767,0.7767,0.22330000000000005
+B_random,B — Random,8,ship,clean,1000,777,0.777,0.22299999999999998
+B_random,B — Random,8,ship,gaussian_noise,5000,3842,0.7684,0.23160000000000003
+B_random,B — Random,8,ship,gaussian_blur,5000,3898,0.7796,0.22040000000000004
+B_random,B — Random,8,ship,mean_corrupted,10000,7740,0.774,0.22599999999999998
+B_random,B — Random,9,truck,clean,1000,824,0.824,0.17600000000000005
+B_random,B — Random,9,truck,gaussian_noise,5000,3973,0.7946,0.20540000000000003
+B_random,B — Random,9,truck,gaussian_blur,5000,3868,0.7736,0.22640000000000005
+B_random,B — Random,9,truck,mean_corrupted,10000,7841,0.7841,0.21589999999999998
+C_progressive,C — Progressive,0,airplane,clean,1000,853,0.853,0.14700000000000002
+C_progressive,C — Progressive,0,airplane,gaussian_noise,5000,4140,0.828,0.17200000000000004
+C_progressive,C — Progressive,0,airplane,gaussian_blur,5000,4124,0.8248,0.17520000000000002
+C_progressive,C — Progressive,0,airplane,mean_corrupted,10000,8264,0.8264,0.17359999999999998
+C_progressive,C — Progressive,1,automobile,clean,1000,901,0.901,0.09899999999999998
+C_progressive,C — Progressive,1,automobile,gaussian_noise,5000,4327,0.8654,0.13460000000000005
+C_progressive,C — Progressive,1,automobile,gaussian_blur,5000,4315,0.863,0.137
+C_progressive,C — Progressive,1,automobile,mean_corrupted,10000,8642,0.8642,0.13580000000000003
+C_progressive,C — Progressive,2,bird,clean,1000,534,0.534,0.46599999999999997
+C_progressive,C — Progressive,2,bird,gaussian_noise,5000,2714,0.5428,0.45720000000000005
+C_progressive,C — Progressive,2,bird,gaussian_blur,5000,2678,0.5356,0.46440000000000003
+C_progressive,C — Progressive,2,bird,mean_corrupted,10000,5392,0.5392,0.4608
+C_progressive,C — Progressive,3,cat,clean,1000,465,0.465,0.5349999999999999
+C_progressive,C — Progressive,3,cat,gaussian_noise,5000,2507,0.5014,0.49860000000000004
+C_progressive,C — Progressive,3,cat,gaussian_blur,5000,2419,0.4838,0.5162
+C_progressive,C — Progressive,3,cat,mean_corrupted,10000,4926,0.4926,0.5074000000000001
+C_progressive,C — Progressive,4,deer,clean,1000,600,0.6,0.4
+C_progressive,C — Progressive,4,deer,gaussian_noise,5000,3200,0.64,0.36
+C_progressive,C — Progressive,4,deer,gaussian_blur,5000,3021,0.6042,0.39580000000000004
+C_progressive,C — Progressive,4,deer,mean_corrupted,10000,6221,0.6221,0.3779
+C_progressive,C — Progressive,5,dog,clean,1000,628,0.628,0.372
+C_progressive,C — Progressive,5,dog,gaussian_noise,5000,3120,0.624,0.376
+C_progressive,C — Progressive,5,dog,gaussian_blur,5000,3155,0.631,0.369
+C_progressive,C — Progressive,5,dog,mean_corrupted,10000,6275,0.6275,0.37250000000000005
+C_progressive,C — Progressive,6,frog,clean,1000,894,0.894,0.10599999999999998
+C_progressive,C — Progressive,6,frog,gaussian_noise,5000,4347,0.8694,0.13060000000000005
+C_progressive,C — Progressive,6,frog,gaussian_blur,5000,4343,0.8686,0.13139999999999996
+C_progressive,C — Progressive,6,frog,mean_corrupted,10000,8690,0.869,0.131
+C_progressive,C — Progressive,7,horse,clean,1000,837,0.837,0.16300000000000003
+C_progressive,C — Progressive,7,horse,gaussian_noise,5000,3937,0.7874,0.2126
+C_progressive,C — Progressive,7,horse,gaussian_blur,5000,4017,0.8034,0.1966
+C_progressive,C — Progressive,7,horse,mean_corrupted,10000,7954,0.7954,0.2046
+C_progressive,C — Progressive,8,ship,clean,1000,745,0.745,0.255
+C_progressive,C — Progressive,8,ship,gaussian_noise,5000,3921,0.7842,0.2158
+C_progressive,C — Progressive,8,ship,gaussian_blur,5000,3910,0.782,0.21799999999999997
+C_progressive,C — Progressive,8,ship,mean_corrupted,10000,7831,0.7831,0.21689999999999998
+C_progressive,C — Progressive,9,truck,clean,1000,799,0.799,0.20099999999999996
+C_progressive,C — Progressive,9,truck,gaussian_noise,5000,3886,0.7772,0.2228
+C_progressive,C — Progressive,9,truck,gaussian_blur,5000,3893,0.7786,0.22140000000000004
+C_progressive,C — Progressive,9,truck,mean_corrupted,10000,7779,0.7779,0.22209999999999996

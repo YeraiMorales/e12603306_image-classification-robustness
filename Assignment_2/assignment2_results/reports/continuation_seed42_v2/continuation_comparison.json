@@ -1,0 +1,187 @@
+{
+  "config": {
+    "architecture": "SmallCNN_v1",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "base_epoch": 5,
+    "base_path": "checkpoints/clean_seed42_v1/shared_clean.pt",
+    "base_sha256": "200497ae5c63ff95a7f0a60e5bf4485d86279c29305a9e85b909c608dc322753",
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "seed": 42,
+    "corruption_seed": 314,
+    "validation_seed": 2718,
+    "corruption_types": [
+      "gaussian_noise",
+      "gaussian_blur"
+    ],
+    "noise_std": [
+      0.04,
+      0.06,
+      0.08,
+      0.09,
+      0.1
+    ],
+    "blur_sigma": [
+      0.4,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ],
+    "corruption_reference": "https://github.com/hendrycks/robustness/blob/master/ImageNet-C/create_c/make_cifar_c.py",
+    "blur_boundary_mode": "nearest",
+    "blur_truncate": 4.0,
+    "views_per_severity": 3,
+    "severity_levels": 5,
+    "epochs": 15,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "optimizer_state": "restored from shared checkpoint",
+    "learning_rate": 0.0003,
+    "normalization": {
+      "mean": [
+        0.4918399328533497,
+        0.4825411911934915,
+        0.44681958341843686
+      ],
+      "std": [
+        0.24705073072319012,
+        0.24354212224302474,
+        0.26169221308322804
+      ]
+    },
+    "train_size": 45000,
+    "validation_size": 5000
+  },
+  "shared_validation": {
+    "clean_validation": {
+      "loss": 0.754280517578125,
+      "accuracy": 0.7468,
+      "error": 0.2532,
+      "seconds": 3.269825162000018,
+      "images": 5000,
+      "batches": 40
+    },
+    "corrupted_validation": {
+      "loss": 1.12061240234375,
+      "accuracy": 0.6256,
+      "error": 0.37439999999999996,
+      "seconds": 2.7787307650000344,
+      "images": 5000,
+      "batches": 40
+    }
+  },
+  "pilot_timings": {
+    "A_clean": {
+      "loss": 0.5376365780830383,
+      "accuracy": 0.8203125,
+      "error": 0.1796875,
+      "seconds": 0.9587665440000137,
+      "images": 2048,
+      "batches": 16
+    },
+    "B_random": {
+      "loss": 0.857549786567688,
+      "accuracy": 0.70751953125,
+      "error": 0.29248046875,
+      "seconds": 0.8741069589999597,
+      "images": 2048,
+      "batches": 16
+    },
+    "C_progressive": {
+      "loss": 0.5882226228713989,
+      "accuracy": 0.80078125,
+      "error": 0.19921875,
+      "seconds": 0.8381254459999923,
+      "images": 2048,
+      "batches": 16
+    }
+  },
+  "training_exposure_counts": {
+    "B_random": [
+      [
+        67500,
+        67500,
+        67500,
+        67500,
+        67500
+      ],
+      [
+        67500,
+        67500,
+        67500,
+        67500,
+        67500
+      ]
+    ],
+    "C_progressive": [
+      [
+        67500,
+        67500,
+        67500,
+        67500,
+        67500
+      ],
+      [
+        67500,
+        67500,
+        67500,
+        67500,
+        67500
+      ]
+    ]
+  },
+  "validation_condition_counts": [
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "final_results": {
+    "A_clean": {
+      "clean_accuracy": 0.7494,
+      "corrupted_accuracy": 0.64,
+      "corrupted_error": 0.36,
+      "training_seconds": 99.54992005199995,
+      "validation_seconds": 38.92871487400021,
+      "updates": 5280,
+      "checkpoint": "checkpoints/continuation_seed42_v2/A_clean/final.pt"
+    },
+    "B_random": {
+      "clean_accuracy": 0.7476,
+      "corrupted_accuracy": 0.7264,
+      "corrupted_error": 0.27359999999999995,
+      "training_seconds": 246.45471830199995,
+      "validation_seconds": 38.3457797179999,
+      "updates": 5280,
+      "checkpoint": "checkpoints/continuation_seed42_v2/B_random/final.pt"
+    },
+    "C_progressive": {
+      "clean_accuracy": 0.731,
+      "corrupted_accuracy": 0.727,
+      "corrupted_error": 0.273,
+      "training_seconds": 246.18257753900025,
+      "validation_seconds": 38.3599228620003,
+      "updates": 5280,
+      "checkpoint": "checkpoints/continuation_seed42_v2/C_progressive/final.pt"
+    }
+  },
+  "corrupted_accuracy_C_minus_B_pp": 0.05999999999999339
+}

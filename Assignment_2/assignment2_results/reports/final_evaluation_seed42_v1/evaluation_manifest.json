@@ -1,0 +1,157 @@
+{
+  "evaluation_id": "d96e039320e6fe4dab15ad658dca560900822be11162654859aadd7c05a75dab",
+  "config": {
+    "model_keys": [
+      "hog_svm",
+      "shared_cnn",
+      "A_clean",
+      "B_random",
+      "C_progressive"
+    ],
+    "models": {
+      "hog_svm": {
+        "path": "checkpoints/hog_svm_seed42_v1/final.joblib",
+        "sha256": "10fef1c689cc7c99b75da7df6625ceb70988907918b1601a44adc2cd6a55a361"
+      },
+      "shared_cnn": {
+        "path": "checkpoints/clean_seed42_v1/shared_clean.pt",
+        "sha256": "200497ae5c63ff95a7f0a60e5bf4485d86279c29305a9e85b909c608dc322753"
+      },
+      "A_clean": {
+        "path": "checkpoints/continuation_seed42_v2/A_clean/final.pt",
+        "sha256": "409f1b21b5d1cc96c8b29fcfdd6878f31efde265915124fd0e0a4e349ac3da7d"
+      },
+      "B_random": {
+        "path": "checkpoints/continuation_seed42_v2/B_random/final.pt",
+        "sha256": "6c87aa2048e21635547dbaeb8deddaf802c9a638bfb81f88a1447b98b0351074"
+      },
+      "C_progressive": {
+        "path": "checkpoints/continuation_seed42_v2/C_progressive/final.pt",
+        "sha256": "8b6a37f100c8745541f4d36714d927fe3bdb0084e4769d72b0f564981a55415b"
+      }
+    },
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "corruption_plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "clean_test_sha256": "e54a434ec35094516eacbaac0f2f9550358d985e9d1f71b47d41d333c15ba304",
+    "official_corrupted_subset": {
+      "source": "Hendrycks and Dietterich, CIFAR-10-C, Zenodo 2535967",
+      "archive_url": "https://zenodo.org/records/2535967/files/CIFAR-10-C.tar?download=1",
+      "archive_md5": "56bf5dcef84df0e2308c6dcbcbbd8499",
+      "sha256": {
+        "gaussian_noise.npy": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+        "gaussian_blur.npy": "704835158ce2e0e1e16b54186b13fd963c0e7338072f430f82bb5a638a055393",
+        "labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+      }
+    },
+    "conditions": [
+      {
+        "key": "clean",
+        "corruption": "clean",
+        "severity": 0
+      },
+      {
+        "key": "gaussian_noise_s1",
+        "corruption": "gaussian_noise",
+        "severity": 1
+      },
+      {
+        "key": "gaussian_noise_s2",
+        "corruption": "gaussian_noise",
+        "severity": 2
+      },
+      {
+        "key": "gaussian_noise_s3",
+        "corruption": "gaussian_noise",
+        "severity": 3
+      },
+      {
+        "key": "gaussian_noise_s4",
+        "corruption": "gaussian_noise",
+        "severity": 4
+      },
+      {
+        "key": "gaussian_noise_s5",
+        "corruption": "gaussian_noise",
+        "severity": 5
+      },
+      {
+        "key": "gaussian_blur_s1",
+        "corruption": "gaussian_blur",
+        "severity": 1
+      },
+      {
+        "key": "gaussian_blur_s2",
+        "corruption": "gaussian_blur",
+        "severity": 2
+      },
+      {
+        "key": "gaussian_blur_s3",
+        "corruption": "gaussian_blur",
+        "severity": 3
+      },
+      {
+        "key": "gaussian_blur_s4",
+        "corruption": "gaussian_blur",
+        "severity": 4
+      },
+      {
+        "key": "gaussian_blur_s5",
+        "corruption": "gaussian_blur",
+        "severity": 5
+      }
+    ],
+    "test_size_per_condition": 10000,
+    "normalization": {
+      "mean": [
+        0.4918399328533497,
+        0.4825411911934915,
+        0.44681958341843686
+      ],
+      "std": [
+        0.24705073072319012,
+        0.24354212224302474,
+        0.26169221308322804
+      ]
+    },
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        4,
+        4
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys",
+      "transform_sqrt": false,
+      "feature_vector": true,
+      "channel_axis": -1
+    },
+    "svm_C": 0.1,
+    "cnn_batch_size": 256,
+    "environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "device": "cpu",
+      "hardware": "x86_64"
+    }
+  }
+}

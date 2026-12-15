@@ -1,0 +1,7 @@
+cell,C,fit_seconds,converged,clean_validation.accuracy,selected
+4,0.01,143.497393418,True,0.5464,False
+4,0.1,254.337035667,True,0.553,True
+4,1.0,401.0565427020001,True,0.5412,False
+8,0.01,28.370920451000075,True,0.5102,False
+8,0.1,43.71626584100022,True,0.5242,False
+8,1.0,64.84865295300006,True,0.5276,False

@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "clean_epochs": 30,
+  "selection": "minimum clean validation loss, earliest tie",
+  "continuation_epochs": 15,
+  "primary": "C - B familiar",
+  "high_severities": [
+    4,
+    5
+  ],
+  "plan_seed": 314,
+  "validation_seed": 2718
+}

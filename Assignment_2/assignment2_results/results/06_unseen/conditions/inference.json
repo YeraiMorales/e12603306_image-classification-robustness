@@ -1,0 +1,422 @@
+[
+  {
+    "condition": "fog_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.497928623999996,
+      "shared": 4.334886082000139,
+      "A": 3.9003573869999855,
+      "B": 5.282133574999989,
+      "C": 3.8358984040000905
+    },
+    "images_sha256": "9fddac03b54fc7f5f3a4851c5d3c94390033749d4c256e5ea4321e6abe55ec93",
+    "predictions_sha256": "0f4fa073ee5b9df7c7484aa8c21163694df97404fb9cdd5747c47e29e1c5623c"
+  },
+  {
+    "condition": "fog_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.418492854000078,
+      "shared": 3.97792488600021,
+      "A": 4.96263862700016,
+      "B": 4.307949388999987,
+      "C": 3.7705130300000747
+    },
+    "images_sha256": "2eead7048b28d798ed12d1bb19fef3014ab611fe7ec5193fc46d7c16f4e5d3fe",
+    "predictions_sha256": "59b50cc34413d8ff342a5071ef34a13dac0f46d4d348b03a7d875d255a32d725"
+  },
+  {
+    "condition": "fog_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.268158566000011,
+      "shared": 3.7664879410001504,
+      "A": 5.175506237000036,
+      "B": 3.693453386999863,
+      "C": 3.9402160250001543
+    },
+    "images_sha256": "5e8eaca8be90f938548750e0c4c9c15cc4dcd4711770e39d158248d8e3c8fdaf",
+    "predictions_sha256": "f96348b2dd41ac4dbf16ae351cc830f8a8891ac3673b0d51d1b08762ad877fe5"
+  },
+  {
+    "condition": "fog_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.363786116000028,
+      "shared": 4.887907124999856,
+      "A": 4.4278988880000725,
+      "B": 4.011328667000043,
+      "C": 5.072083376999899
+    },
+    "images_sha256": "80604aaad7c4dee58aaba02330584b8d571de45a66bf6d894b313a30c8fdefab",
+    "predictions_sha256": "f7bbfd7f7191f0afd1cb3df1aadbb0a64fb1820d510682b021dd504c64fdd845"
+  },
+  {
+    "condition": "fog_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 10.61906174800015,
+      "shared": 5.520764493000115,
+      "A": 4.205139559000145,
+      "B": 3.822880495999925,
+      "C": 5.478602537999905
+    },
+    "images_sha256": "7628545ed11f1217e5c7b4cb8506b870d0c6589858221395df4ca5b86bbf19fa",
+    "predictions_sha256": "f7f5d4c47cd9f63620037c89ce9f017418cce0fa99844eb84d48175a9a60e291"
+  },
+  {
+    "condition": "jpeg_compression_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.71856567299983,
+      "shared": 4.040738415000078,
+      "A": 3.9700837320001483,
+      "B": 5.3709453480000775,
+      "C": 3.862783387000036
+    },
+    "images_sha256": "8e669fd9f4894db35fc019ac82e85e90c0d3d1008ec8563086cde1a12689ce9b",
+    "predictions_sha256": "e3dc343e166dc97194014688e688e18157fb9deceddad41fdbb695f064c8cd2f"
+  },
+  {
+    "condition": "jpeg_compression_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.558446694000168,
+      "shared": 3.70385996899995,
+      "A": 3.9290672619999896,
+      "B": 4.875449146999927,
+      "C": 3.802540502000056
+    },
+    "images_sha256": "575bdee1bb5dce7d21f918ca4b264b9efa9a632549ce14abf491d4b23e671323",
+    "predictions_sha256": "558b801a486eecac67d9ca6d14a48544b71c4e4db022702bb1e3ec575edffdbb"
+  },
+  {
+    "condition": "jpeg_compression_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.508576377000054,
+      "shared": 3.953791279999905,
+      "A": 5.643389466999906,
+      "B": 3.821939420000035,
+      "C": 4.109365258000025
+    },
+    "images_sha256": "6e26cc00712fd1cf10e0291b93356f4164765d6d8cd25271a068beb5173be413",
+    "predictions_sha256": "4344c3a6025406f78e8994c796bb959fe005a7dfa0709a837a2f3cae9d600d04"
+  },
+  {
+    "condition": "jpeg_compression_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.378642056999979,
+      "shared": 5.094765350999978,
+      "A": 4.037143702999856,
+      "B": 3.8084164910001164,
+      "C": 4.994926097999951
+    },
+    "images_sha256": "311c298bb1b4c7c2aaa24fba376b2377c1ce390cfe9366add189d4d0fe0f9ed6",
+    "predictions_sha256": "82b2353acf66054ddf1bcc21ec8cb10e341077296e0830ae4bbab8a2f4034ef6"
+  },
+  {
+    "condition": "jpeg_compression_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 12.413240586000029,
+      "shared": 5.100545718999911,
+      "A": 3.9384377410001434,
+      "B": 5.272309506000056,
+      "C": 3.9000092340002084
+    },
+    "images_sha256": "77d6e21e4da41ee60724624b60243625d17ed27e1e02d2778ddb2ee6da2f5576",
+    "predictions_sha256": "9753a7f9c149a98511b75e220a0fef6f3f23d2920633d11e4637b20d4fc29aac"
+  },
+  {
+    "condition": "pixelate_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.209882990000096,
+      "shared": 3.7760170960000323,
+      "A": 3.7246487560000787,
+      "B": 5.205159307000031,
+      "C": 3.994007261000206
+    },
+    "images_sha256": "d51f8d07f1a3bf5f39b97f8a67f54fca5a49c55ce293acd57029c20de9ec543b",
+    "predictions_sha256": "48981c546c983ecc73782b7f87f14f9ef987f7c24dcbe05718dc5097ab7c957e"
+  },
+  {
+    "condition": "pixelate_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.255013131000396,
+      "shared": 3.9895142369996393,
+      "A": 5.150793170999805,
+      "B": 4.289122447999944,
+      "C": 3.7579326330001095
+    },
+    "images_sha256": "f4d43bde6f6ac8ea929affe8e656ecb53cc119fdbbc526aca5f3325de025d059",
+    "predictions_sha256": "89724aa874974ff0fc47d2761c20f1a32988aea9f913b02f25a1a4c9c561c286"
+  },
+  {
+    "condition": "pixelate_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.475567885000146,
+      "shared": 4.109789860000092,
+      "A": 5.383648975000142,
+      "B": 3.764601801000026,
+      "C": 3.741618473000017
+    },
+    "images_sha256": "463976e8e19ac7632874df244e26ef45751ee2b6418132594039f9cbc4b86403",
+    "predictions_sha256": "ef3b0dcbeacb76fef5a0b6b052295b00040265442fae1d0b27f2afbbcb2d7fe7"
+  },
+  {
+    "condition": "pixelate_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 11.228724710999813,
+      "shared": 5.356570616999761,
+      "A": 3.8475300869999955,
+      "B": 4.0348104150002655,
+      "C": 5.299437641000168
+    },
+    "images_sha256": "e3772882db7aa728efae8780141606860f8018168df28b8c5ccff687805d2d1c",
+    "predictions_sha256": "49978836925fbaede2fd237ab734003acbf4c3e2e8d50111edfcc13c4a4c2a21"
+  },
+  {
+    "condition": "pixelate_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cpu",
+      "cuda": null,
+      "hardware": "x86_64",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "HOG": 10.394483315999878,
+      "shared": 4.712019260000034,
+      "A": 3.9247634009998364,
+      "B": 4.386677449999752,
+      "C": 4.665047145000244
+    },
+    "images_sha256": "5edc917cc366bf0e9f0c68b6a617207c5e65f8543c288f5309e7461fff980144",
+    "predictions_sha256": "a8215c59424197851de9e124c8f5dc6e40042ce231505583b9d2b554f541a37e"
+  }
+]

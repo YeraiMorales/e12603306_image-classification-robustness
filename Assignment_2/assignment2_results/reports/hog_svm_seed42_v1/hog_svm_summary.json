@@ -1,0 +1,326 @@
+{
+  "config": {
+    "method": "HOG + LinearSVC",
+    "dataset": "CIFAR-10 official training split",
+    "train_size": 45000,
+    "validation_size": 5000,
+    "training_data": "clean",
+    "seed": 42,
+    "image_shape": [
+      32,
+      32,
+      3
+    ],
+    "pixel_preprocessing": "RGB uint8 converted to float32 in [0, 1]",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "cnn_reference_run": "continuation_seed42_v2",
+    "feature_dimension": 1764,
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        4,
+        4
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys",
+      "transform_sqrt": false,
+      "feature_vector": true,
+      "channel_axis": -1
+    },
+    "svm": {
+      "classifier": "LinearSVC",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "dual": false,
+      "tol": 0.0001,
+      "max_iter": 5000,
+      "random_state": 42,
+      "C_candidates": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "selected_C": 0.1,
+      "selection": "maximum clean validation accuracy; smaller C breaks ties"
+    },
+    "corrupted_validation": {
+      "types": [
+        "gaussian_noise",
+        "gaussian_blur"
+      ],
+      "noise_std": [
+        0.04,
+        0.06,
+        0.08,
+        0.09,
+        0.1
+      ],
+      "blur_sigma": [
+        0.4,
+        0.6,
+        0.7,
+        0.8,
+        1.0
+      ],
+      "severity_levels": 5,
+      "validation_seed": 2718,
+      "slot": 0,
+      "blur_boundary_mode": "nearest",
+      "blur_truncate": 4.0
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit-image": "0.25.2",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0",
+    "torchvision": "0.29.1+cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "candidates": [
+    {
+      "C": 0.01,
+      "converged": true,
+      "iterations": 13,
+      "fit_seconds": 143.497393418,
+      "prediction_seconds": 0.4629656199999772,
+      "train": {
+        "images": 45000,
+        "correct": 26756,
+        "accuracy": 0.5945777777777778,
+        "error": 0.40542222222222224
+      },
+      "clean_validation": {
+        "images": 5000,
+        "correct": 2732,
+        "accuracy": 0.5464,
+        "error": 0.4536
+      }
+    },
+    {
+      "C": 0.1,
+      "converged": true,
+      "iterations": 18,
+      "fit_seconds": 254.337035667,
+      "prediction_seconds": 0.6804871970000477,
+      "train": {
+        "images": 45000,
+        "correct": 28339,
+        "accuracy": 0.6297555555555555,
+        "error": 0.3702444444444445
+      },
+      "clean_validation": {
+        "images": 5000,
+        "correct": 2765,
+        "accuracy": 0.553,
+        "error": 0.44699999999999995
+      }
+    },
+    {
+      "C": 1.0,
+      "converged": true,
+      "iterations": 22,
+      "fit_seconds": 401.0565427020001,
+      "prediction_seconds": 0.6373545339999964,
+      "train": {
+        "images": 45000,
+        "correct": 28832,
+        "accuracy": 0.6407111111111111,
+        "error": 0.3592888888888889
+      },
+      "clean_validation": {
+        "images": 5000,
+        "correct": 2706,
+        "accuracy": 0.5412,
+        "error": 0.4588
+      }
+    }
+  ],
+  "selected_candidate": {
+    "C": 0.1,
+    "converged": true,
+    "iterations": 18,
+    "fit_seconds": 254.337035667,
+    "prediction_seconds": 0.6804871970000477,
+    "train": {
+      "images": 45000,
+      "correct": 28339,
+      "accuracy": 0.6297555555555555,
+      "error": 0.3702444444444445
+    },
+    "clean_validation": {
+      "images": 5000,
+      "correct": 2765,
+      "accuracy": 0.553,
+      "error": 0.44699999999999995
+    }
+  },
+  "clean_validation": {
+    "images": 5000,
+    "correct": 2765,
+    "accuracy": 0.553,
+    "error": 0.44699999999999995
+  },
+  "corrupted_validation": {
+    "images": 5000,
+    "correct": 1847,
+    "accuracy": 0.3694,
+    "error": 0.6306
+  },
+  "robustness_gap_pp": 18.360000000000003,
+  "conditions": [
+    {
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 500,
+      "correct": 184,
+      "accuracy": 0.368,
+      "error": 0.632
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 500,
+      "correct": 121,
+      "accuracy": 0.242,
+      "error": 0.758
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 500,
+      "correct": 109,
+      "accuracy": 0.218,
+      "error": 0.782
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 500,
+      "correct": 92,
+      "accuracy": 0.184,
+      "error": 0.8160000000000001
+    },
+    {
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 500,
+      "correct": 81,
+      "accuracy": 0.162,
+      "error": 0.838
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 500,
+      "correct": 294,
+      "accuracy": 0.588,
+      "error": 0.41200000000000003
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 500,
+      "correct": 258,
+      "accuracy": 0.516,
+      "error": 0.484
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 500,
+      "correct": 250,
+      "accuracy": 0.5,
+      "error": 0.5
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 500,
+      "correct": 239,
+      "accuracy": 0.478,
+      "error": 0.522
+    },
+    {
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 500,
+      "correct": 219,
+      "accuracy": 0.438,
+      "error": 0.562
+    }
+  ],
+  "cnn_validation_comparison": [
+    {
+      "model": "HOG + SVM",
+      "clean_accuracy": 0.553,
+      "corrupted_accuracy": 0.3694,
+      "clean_error": 0.44699999999999995,
+      "corrupted_error": 0.6306,
+      "robustness_gap_pp": 18.360000000000003
+    },
+    {
+      "model": "Shared CNN",
+      "clean_accuracy": 0.7468,
+      "corrupted_accuracy": 0.6256,
+      "clean_error": 0.2532,
+      "corrupted_error": 0.37439999999999996,
+      "robustness_gap_pp": 12.119999999999997
+    },
+    {
+      "model": "A \u2014 Clean",
+      "clean_accuracy": 0.7494,
+      "corrupted_accuracy": 0.64,
+      "clean_error": 0.25060000000000004,
+      "corrupted_error": 0.36,
+      "robustness_gap_pp": 10.939999999999994
+    },
+    {
+      "model": "B \u2014 Random",
+      "clean_accuracy": 0.7476,
+      "corrupted_accuracy": 0.7264,
+      "clean_error": 0.25239999999999996,
+      "corrupted_error": 0.27359999999999995,
+      "robustness_gap_pp": 2.1199999999999997
+    },
+    {
+      "model": "C \u2014 Progressive",
+      "clean_accuracy": 0.731,
+      "corrupted_accuracy": 0.727,
+      "clean_error": 0.269,
+      "corrupted_error": 0.273,
+      "robustness_gap_pp": 0.40000000000000036
+    }
+  ],
+  "timings": {
+    "train_feature_extraction_seconds": 68.57796497999993,
+    "clean_validation_feature_extraction_seconds": 6.409559834999982,
+    "corrupted_validation_feature_extraction_seconds": 8.724127382999995,
+    "total_svm_fit_seconds": 798.8909717870001,
+    "selected_svm_fit_seconds": 254.337035667,
+    "candidate_prediction_seconds": 1.7808073510000213,
+    "selected_validation_prediction_seconds": 0.07349798499990357
+  },
+  "model_path": "checkpoints/hog_svm_seed42_v1/final.joblib",
+  "model_sha256": "10fef1c689cc7c99b75da7df6625ceb70988907918b1601a44adc2cd6a55a361",
+  "validation_predictions_path": "reports/hog_svm_seed42_v1/validation_predictions.npz",
+  "checkpoint_reload_passed": true
+}

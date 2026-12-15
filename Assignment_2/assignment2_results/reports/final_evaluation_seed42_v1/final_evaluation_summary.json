@@ -1,0 +1,1116 @@
+{
+  "evaluation_id": "d96e039320e6fe4dab15ad658dca560900822be11162654859aadd7c05a75dab",
+  "config": {
+    "model_keys": [
+      "hog_svm",
+      "shared_cnn",
+      "A_clean",
+      "B_random",
+      "C_progressive"
+    ],
+    "models": {
+      "hog_svm": {
+        "path": "checkpoints/hog_svm_seed42_v1/final.joblib",
+        "sha256": "10fef1c689cc7c99b75da7df6625ceb70988907918b1601a44adc2cd6a55a361"
+      },
+      "shared_cnn": {
+        "path": "checkpoints/clean_seed42_v1/shared_clean.pt",
+        "sha256": "200497ae5c63ff95a7f0a60e5bf4485d86279c29305a9e85b909c608dc322753"
+      },
+      "A_clean": {
+        "path": "checkpoints/continuation_seed42_v2/A_clean/final.pt",
+        "sha256": "409f1b21b5d1cc96c8b29fcfdd6878f31efde265915124fd0e0a4e349ac3da7d"
+      },
+      "B_random": {
+        "path": "checkpoints/continuation_seed42_v2/B_random/final.pt",
+        "sha256": "6c87aa2048e21635547dbaeb8deddaf802c9a638bfb81f88a1447b98b0351074"
+      },
+      "C_progressive": {
+        "path": "checkpoints/continuation_seed42_v2/C_progressive/final.pt",
+        "sha256": "8b6a37f100c8745541f4d36714d927fe3bdb0084e4769d72b0f564981a55415b"
+      }
+    },
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "corruption_plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "clean_test_sha256": "e54a434ec35094516eacbaac0f2f9550358d985e9d1f71b47d41d333c15ba304",
+    "official_corrupted_subset": {
+      "source": "Hendrycks and Dietterich, CIFAR-10-C, Zenodo 2535967",
+      "archive_url": "https://zenodo.org/records/2535967/files/CIFAR-10-C.tar?download=1",
+      "archive_md5": "56bf5dcef84df0e2308c6dcbcbbd8499",
+      "sha256": {
+        "gaussian_noise.npy": "269c7f8f1b896cb96cf194814171d0cfc6d73a1546cd718ba629756a906ecaf1",
+        "gaussian_blur.npy": "704835158ce2e0e1e16b54186b13fd963c0e7338072f430f82bb5a638a055393",
+        "labels.npy": "e6d972b1238665d8ef54aae5affe8e292dda1eb88a6840bf0f5988cdb649da7b"
+      }
+    },
+    "conditions": [
+      {
+        "key": "clean",
+        "corruption": "clean",
+        "severity": 0
+      },
+      {
+        "key": "gaussian_noise_s1",
+        "corruption": "gaussian_noise",
+        "severity": 1
+      },
+      {
+        "key": "gaussian_noise_s2",
+        "corruption": "gaussian_noise",
+        "severity": 2
+      },
+      {
+        "key": "gaussian_noise_s3",
+        "corruption": "gaussian_noise",
+        "severity": 3
+      },
+      {
+        "key": "gaussian_noise_s4",
+        "corruption": "gaussian_noise",
+        "severity": 4
+      },
+      {
+        "key": "gaussian_noise_s5",
+        "corruption": "gaussian_noise",
+        "severity": 5
+      },
+      {
+        "key": "gaussian_blur_s1",
+        "corruption": "gaussian_blur",
+        "severity": 1
+      },
+      {
+        "key": "gaussian_blur_s2",
+        "corruption": "gaussian_blur",
+        "severity": 2
+      },
+      {
+        "key": "gaussian_blur_s3",
+        "corruption": "gaussian_blur",
+        "severity": 3
+      },
+      {
+        "key": "gaussian_blur_s4",
+        "corruption": "gaussian_blur",
+        "severity": 4
+      },
+      {
+        "key": "gaussian_blur_s5",
+        "corruption": "gaussian_blur",
+        "severity": 5
+      }
+    ],
+    "test_size_per_condition": 10000,
+    "normalization": {
+      "mean": [
+        0.4918399328533497,
+        0.4825411911934915,
+        0.44681958341843686
+      ],
+      "std": [
+        0.24705073072319012,
+        0.24354212224302474,
+        0.26169221308322804
+      ]
+    },
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        4,
+        4
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys",
+      "transform_sqrt": false,
+      "feature_vector": true,
+      "channel_axis": -1
+    },
+    "svm_C": 0.1,
+    "cnn_batch_size": 256,
+    "environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.1+cpu",
+      "device": "cpu",
+      "hardware": "x86_64"
+    }
+  },
+  "test_protocol": {
+    "frozen_models": true,
+    "underlying_test_images": 10000,
+    "clean_images_per_model": 10000,
+    "corrupted_views_per_model": 100000,
+    "mean_corrupted_error": "Unweighted mean of classification error over Gaussian noise and Gaussian blur, severities 1\u20135",
+    "robustness_gap": "Clean accuracy minus mean corrupted accuracy, in percentage points",
+    "bootstrap": {
+      "seed": 2026,
+      "replicates": 2000,
+      "resampling_unit": "original CIFAR-10 test image ID",
+      "interval": "95% paired percentile, pointwise; conditional on fitted models"
+    }
+  },
+  "model_results": [
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "clean_accuracy": 0.5535,
+      "clean_error": 0.4465,
+      "noise_accuracy": 0.23386,
+      "noise_error": 0.76614,
+      "blur_accuracy": 0.508,
+      "blur_error": 0.492,
+      "mean_corrupted_accuracy": 0.37093,
+      "mean_corrupted_error": 0.62907,
+      "robustness_gap_pp": 18.257,
+      "corrupted_gain_vs_A_pp": -26.552
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "clean_accuracy": 0.7415,
+      "clean_error": 0.25849999999999995,
+      "noise_accuracy": 0.60888,
+      "noise_error": 0.39112,
+      "blur_accuracy": 0.6397,
+      "blur_error": 0.36029999999999995,
+      "mean_corrupted_accuracy": 0.62429,
+      "mean_corrupted_error": 0.37571,
+      "robustness_gap_pp": 11.721000000000004,
+      "corrupted_gain_vs_A_pp": -1.2159999999999949
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "clean_accuracy": 0.7495,
+      "clean_error": 0.25049999999999994,
+      "noise_accuracy": 0.62422,
+      "noise_error": 0.37578,
+      "blur_accuracy": 0.64868,
+      "blur_error": 0.35131999999999997,
+      "mean_corrupted_accuracy": 0.63645,
+      "mean_corrupted_error": 0.36355000000000004,
+      "robustness_gap_pp": 11.30500000000001,
+      "corrupted_gain_vs_A_pp": 0.0
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "clean_accuracy": 0.7375,
+      "clean_error": 0.26249999999999996,
+      "noise_accuracy": 0.72122,
+      "noise_error": 0.27878000000000003,
+      "blur_accuracy": 0.71798,
+      "blur_error": 0.28202000000000005,
+      "mean_corrupted_accuracy": 0.7196,
+      "mean_corrupted_error": 0.2804,
+      "robustness_gap_pp": 1.7900000000000027,
+      "corrupted_gain_vs_A_pp": 8.315000000000005
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "clean_accuracy": 0.7256,
+      "clean_error": 0.2744,
+      "noise_accuracy": 0.72198,
+      "noise_error": 0.27802000000000004,
+      "blur_accuracy": 0.7175,
+      "blur_error": 0.2825,
+      "mean_corrupted_accuracy": 0.71974,
+      "mean_corrupted_error": 0.28025999999999995,
+      "robustness_gap_pp": 0.5859999999999976,
+      "corrupted_gain_vs_A_pp": 8.329000000000008
+    }
+  ],
+  "condition_results": [
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "clean",
+      "corruption": "clean",
+      "severity": 0,
+      "images": 10000,
+      "correct": 5535,
+      "accuracy": 0.5535,
+      "error": 0.4465
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_noise_s1",
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 10000,
+      "correct": 3698,
+      "accuracy": 0.3698,
+      "error": 0.6302
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_noise_s2",
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 10000,
+      "correct": 2645,
+      "accuracy": 0.2645,
+      "error": 0.7355
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_noise_s3",
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 10000,
+      "correct": 1998,
+      "accuracy": 0.1998,
+      "error": 0.8002
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_noise_s4",
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 10000,
+      "correct": 1759,
+      "accuracy": 0.1759,
+      "error": 0.8241
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_noise_s5",
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 10000,
+      "correct": 1593,
+      "accuracy": 0.1593,
+      "error": 0.8407
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_blur_s1",
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 10000,
+      "correct": 5508,
+      "accuracy": 0.5508,
+      "error": 0.44920000000000004
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_blur_s2",
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 10000,
+      "correct": 5269,
+      "accuracy": 0.5269,
+      "error": 0.47309999999999997
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_blur_s3",
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 10000,
+      "correct": 5101,
+      "accuracy": 0.5101,
+      "error": 0.4899
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_blur_s4",
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 10000,
+      "correct": 4963,
+      "accuracy": 0.4963,
+      "error": 0.5037
+    },
+    {
+      "model_key": "hog_svm",
+      "model": "HOG + SVM",
+      "key": "gaussian_blur_s5",
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 10000,
+      "correct": 4559,
+      "accuracy": 0.4559,
+      "error": 0.5441
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "clean",
+      "corruption": "clean",
+      "severity": 0,
+      "images": 10000,
+      "correct": 7415,
+      "accuracy": 0.7415,
+      "error": 0.25849999999999995
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_noise_s1",
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7098,
+      "accuracy": 0.7098,
+      "error": 0.2902
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_noise_s2",
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 10000,
+      "correct": 6606,
+      "accuracy": 0.6606,
+      "error": 0.33940000000000003
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_noise_s3",
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 10000,
+      "correct": 5972,
+      "accuracy": 0.5972,
+      "error": 0.40280000000000005
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_noise_s4",
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 10000,
+      "correct": 5583,
+      "accuracy": 0.5583,
+      "error": 0.4417
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_noise_s5",
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 10000,
+      "correct": 5185,
+      "accuracy": 0.5185,
+      "error": 0.48150000000000004
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_blur_s1",
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7369,
+      "accuracy": 0.7369,
+      "error": 0.2631
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_blur_s2",
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 10000,
+      "correct": 6818,
+      "accuracy": 0.6818,
+      "error": 0.31820000000000004
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_blur_s3",
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 10000,
+      "correct": 6463,
+      "accuracy": 0.6463,
+      "error": 0.3537
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_blur_s4",
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 10000,
+      "correct": 6092,
+      "accuracy": 0.6092,
+      "error": 0.39080000000000004
+    },
+    {
+      "model_key": "shared_cnn",
+      "model": "Shared CNN",
+      "key": "gaussian_blur_s5",
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 10000,
+      "correct": 5243,
+      "accuracy": 0.5243,
+      "error": 0.4757
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "clean",
+      "corruption": "clean",
+      "severity": 0,
+      "images": 10000,
+      "correct": 7495,
+      "accuracy": 0.7495,
+      "error": 0.25049999999999994
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_noise_s1",
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7271,
+      "accuracy": 0.7271,
+      "error": 0.27290000000000003
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_noise_s2",
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 10000,
+      "correct": 6754,
+      "accuracy": 0.6754,
+      "error": 0.3246
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_noise_s3",
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 10000,
+      "correct": 6106,
+      "accuracy": 0.6106,
+      "error": 0.38939999999999997
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_noise_s4",
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 10000,
+      "correct": 5740,
+      "accuracy": 0.574,
+      "error": 0.42600000000000005
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_noise_s5",
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 10000,
+      "correct": 5340,
+      "accuracy": 0.534,
+      "error": 0.46599999999999997
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_blur_s1",
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7446,
+      "accuracy": 0.7446,
+      "error": 0.25539999999999996
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_blur_s2",
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 10000,
+      "correct": 6923,
+      "accuracy": 0.6923,
+      "error": 0.3077
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_blur_s3",
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 10000,
+      "correct": 6548,
+      "accuracy": 0.6548,
+      "error": 0.34519999999999995
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_blur_s4",
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 10000,
+      "correct": 6153,
+      "accuracy": 0.6153,
+      "error": 0.38470000000000004
+    },
+    {
+      "model_key": "A_clean",
+      "model": "A \u2014 Clean",
+      "key": "gaussian_blur_s5",
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 10000,
+      "correct": 5364,
+      "accuracy": 0.5364,
+      "error": 0.4636
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "clean",
+      "corruption": "clean",
+      "severity": 0,
+      "images": 10000,
+      "correct": 7375,
+      "accuracy": 0.7375,
+      "error": 0.26249999999999996
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_noise_s1",
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7382,
+      "accuracy": 0.7382,
+      "error": 0.26180000000000003
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_noise_s2",
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 10000,
+      "correct": 7300,
+      "accuracy": 0.73,
+      "error": 0.27
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_noise_s3",
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 10000,
+      "correct": 7209,
+      "accuracy": 0.7209,
+      "error": 0.2791
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_noise_s4",
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 10000,
+      "correct": 7111,
+      "accuracy": 0.7111,
+      "error": 0.28890000000000005
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_noise_s5",
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 10000,
+      "correct": 7059,
+      "accuracy": 0.7059,
+      "error": 0.29410000000000003
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_blur_s1",
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7373,
+      "accuracy": 0.7373,
+      "error": 0.26270000000000004
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_blur_s2",
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 10000,
+      "correct": 7268,
+      "accuracy": 0.7268,
+      "error": 0.2732
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_blur_s3",
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 10000,
+      "correct": 7216,
+      "accuracy": 0.7216,
+      "error": 0.2784
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_blur_s4",
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 10000,
+      "correct": 7132,
+      "accuracy": 0.7132,
+      "error": 0.28680000000000005
+    },
+    {
+      "model_key": "B_random",
+      "model": "B \u2014 Random",
+      "key": "gaussian_blur_s5",
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 10000,
+      "correct": 6910,
+      "accuracy": 0.691,
+      "error": 0.30900000000000005
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "clean",
+      "corruption": "clean",
+      "severity": 0,
+      "images": 10000,
+      "correct": 7256,
+      "accuracy": 0.7256,
+      "error": 0.2744
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_noise_s1",
+      "corruption": "gaussian_noise",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7300,
+      "accuracy": 0.73,
+      "error": 0.27
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_noise_s2",
+      "corruption": "gaussian_noise",
+      "severity": 2,
+      "images": 10000,
+      "correct": 7292,
+      "accuracy": 0.7292,
+      "error": 0.27080000000000004
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_noise_s3",
+      "corruption": "gaussian_noise",
+      "severity": 3,
+      "images": 10000,
+      "correct": 7228,
+      "accuracy": 0.7228,
+      "error": 0.2772
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_noise_s4",
+      "corruption": "gaussian_noise",
+      "severity": 4,
+      "images": 10000,
+      "correct": 7158,
+      "accuracy": 0.7158,
+      "error": 0.2842
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_noise_s5",
+      "corruption": "gaussian_noise",
+      "severity": 5,
+      "images": 10000,
+      "correct": 7121,
+      "accuracy": 0.7121,
+      "error": 0.28790000000000004
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_blur_s1",
+      "corruption": "gaussian_blur",
+      "severity": 1,
+      "images": 10000,
+      "correct": 7267,
+      "accuracy": 0.7267,
+      "error": 0.2733
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_blur_s2",
+      "corruption": "gaussian_blur",
+      "severity": 2,
+      "images": 10000,
+      "correct": 7242,
+      "accuracy": 0.7242,
+      "error": 0.27580000000000005
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_blur_s3",
+      "corruption": "gaussian_blur",
+      "severity": 3,
+      "images": 10000,
+      "correct": 7202,
+      "accuracy": 0.7202,
+      "error": 0.27980000000000005
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_blur_s4",
+      "corruption": "gaussian_blur",
+      "severity": 4,
+      "images": 10000,
+      "correct": 7155,
+      "accuracy": 0.7155,
+      "error": 0.2845
+    },
+    {
+      "model_key": "C_progressive",
+      "model": "C \u2014 Progressive",
+      "key": "gaussian_blur_s5",
+      "corruption": "gaussian_blur",
+      "severity": 5,
+      "images": 10000,
+      "correct": 7009,
+      "accuracy": 0.7009,
+      "error": 0.29910000000000003
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "comparison": "CNN minus HOG + SVM",
+      "model": "shared_cnn",
+      "reference_model": "hog_svm",
+      "metric": "clean",
+      "difference_pp": 18.8,
+      "ci95_lower_pp": 17.73,
+      "ci95_upper_pp": 19.869999999999997
+    },
+    {
+      "comparison": "CNN minus HOG + SVM",
+      "model": "shared_cnn",
+      "reference_model": "hog_svm",
+      "metric": "gaussian_noise",
+      "difference_pp": 37.50200000000033,
+      "ci95_lower_pp": 36.68995000000018,
+      "ci95_upper_pp": 38.338000000000164
+    },
+    {
+      "comparison": "CNN minus HOG + SVM",
+      "model": "shared_cnn",
+      "reference_model": "hog_svm",
+      "metric": "gaussian_blur",
+      "difference_pp": 13.169999999999977,
+      "ci95_lower_pp": 12.215549999999952,
+      "ci95_upper_pp": 14.136249999999972
+    },
+    {
+      "comparison": "CNN minus HOG + SVM",
+      "model": "shared_cnn",
+      "reference_model": "hog_svm",
+      "metric": "mean_corrupted",
+      "difference_pp": 25.336000000000052,
+      "ci95_lower_pp": 24.62897500000023,
+      "ci95_upper_pp": 26.06005000000008
+    },
+    {
+      "comparison": "A minus shared CNN",
+      "model": "A_clean",
+      "reference_model": "shared_cnn",
+      "metric": "clean",
+      "difference_pp": 0.8,
+      "ci95_lower_pp": 0.12,
+      "ci95_upper_pp": 1.52
+    },
+    {
+      "comparison": "A minus shared CNN",
+      "model": "A_clean",
+      "reference_model": "shared_cnn",
+      "metric": "gaussian_noise",
+      "difference_pp": 1.5340000000000011,
+      "ci95_lower_pp": 1.0039500000000008,
+      "ci95_upper_pp": 2.0421499999999972
+    },
+    {
+      "comparison": "A minus shared CNN",
+      "model": "A_clean",
+      "reference_model": "shared_cnn",
+      "metric": "gaussian_blur",
+      "difference_pp": 0.8980000000000046,
+      "ci95_lower_pp": 0.28989999999999894,
+      "ci95_upper_pp": 1.4699999999999978
+    },
+    {
+      "comparison": "A minus shared CNN",
+      "model": "A_clean",
+      "reference_model": "shared_cnn",
+      "metric": "mean_corrupted",
+      "difference_pp": 1.2159999999999982,
+      "ci95_lower_pp": 0.7480000000000037,
+      "ci95_upper_pp": 1.6641249999999976
+    },
+    {
+      "comparison": "B minus A",
+      "model": "B_random",
+      "reference_model": "A_clean",
+      "metric": "clean",
+      "difference_pp": -1.2,
+      "ci95_lower_pp": -1.81,
+      "ci95_upper_pp": -0.6
+    },
+    {
+      "comparison": "B minus A",
+      "model": "B_random",
+      "reference_model": "A_clean",
+      "metric": "gaussian_noise",
+      "difference_pp": 9.700000000000044,
+      "ci95_lower_pp": 9.063950000000018,
+      "ci95_upper_pp": 10.304000000000038
+    },
+    {
+      "comparison": "B minus A",
+      "model": "B_random",
+      "reference_model": "A_clean",
+      "metric": "gaussian_blur",
+      "difference_pp": 6.930000000000043,
+      "ci95_lower_pp": 6.276000000000015,
+      "ci95_upper_pp": 7.596100000000049
+    },
+    {
+      "comparison": "B minus A",
+      "model": "B_random",
+      "reference_model": "A_clean",
+      "metric": "mean_corrupted",
+      "difference_pp": 8.315000000000092,
+      "ci95_lower_pp": 7.808000000000099,
+      "ci95_upper_pp": 8.789025000000061
+    },
+    {
+      "comparison": "C minus A",
+      "model": "C_progressive",
+      "reference_model": "A_clean",
+      "metric": "clean",
+      "difference_pp": -2.39,
+      "ci95_lower_pp": -3.0700000000000003,
+      "ci95_upper_pp": -1.73
+    },
+    {
+      "comparison": "C minus A",
+      "model": "C_progressive",
+      "reference_model": "A_clean",
+      "metric": "gaussian_noise",
+      "difference_pp": 9.77600000000003,
+      "ci95_lower_pp": 9.167800000000055,
+      "ci95_upper_pp": 10.38005000000007
+    },
+    {
+      "comparison": "C minus A",
+      "model": "C_progressive",
+      "reference_model": "A_clean",
+      "metric": "gaussian_blur",
+      "difference_pp": 6.8820000000000245,
+      "ci95_lower_pp": 6.156000000000006,
+      "ci95_upper_pp": 7.620100000000027
+    },
+    {
+      "comparison": "C minus A",
+      "model": "C_progressive",
+      "reference_model": "A_clean",
+      "metric": "mean_corrupted",
+      "difference_pp": 8.329000000000066,
+      "ci95_lower_pp": 7.821000000000071,
+      "ci95_upper_pp": 8.845000000000045
+    },
+    {
+      "comparison": "C minus B",
+      "model": "C_progressive",
+      "reference_model": "B_random",
+      "metric": "clean",
+      "difference_pp": -1.1900000000000002,
+      "ci95_lower_pp": -1.6400000000000001,
+      "ci95_upper_pp": -0.7297500000000013
+    },
+    {
+      "comparison": "C minus B",
+      "model": "C_progressive",
+      "reference_model": "B_random",
+      "metric": "gaussian_noise",
+      "difference_pp": 0.07600000000000016,
+      "ci95_lower_pp": -0.21599999999999958,
+      "ci95_upper_pp": 0.3679999999999996
+    },
+    {
+      "comparison": "C minus B",
+      "model": "C_progressive",
+      "reference_model": "B_random",
+      "metric": "gaussian_blur",
+      "difference_pp": -0.04800000000000009,
+      "ci95_lower_pp": -0.3839999999999999,
+      "ci95_upper_pp": 0.28599999999999903
+    },
+    {
+      "comparison": "C minus B",
+      "model": "C_progressive",
+      "reference_model": "B_random",
+      "metric": "mean_corrupted",
+      "difference_pp": 0.014000000000000156,
+      "ci95_lower_pp": -0.25204999999999994,
+      "ci95_upper_pp": 0.27502500000000046
+    }
+  ],
+  "condition_timings": [
+    {
+      "condition": "clean",
+      "cnn_seconds_all_four": 43.41622603499991,
+      "hog_seconds": 18.17863602400007,
+      "svm_prediction_seconds": 0.13303219800013721,
+      "total_seconds": 61.727894257000116
+    },
+    {
+      "condition": "gaussian_noise_s1",
+      "cnn_seconds_all_four": 24.526672141000063,
+      "hog_seconds": 18.54048974200009,
+      "svm_prediction_seconds": 0.10507890199983194,
+      "total_seconds": 43.172240784999985
+    },
+    {
+      "condition": "gaussian_noise_s2",
+      "cnn_seconds_all_four": 21.851090999000007,
+      "hog_seconds": 17.631376476000014,
+      "svm_prediction_seconds": 0.10344685400013987,
+      "total_seconds": 39.58591432900016
+    },
+    {
+      "condition": "gaussian_noise_s3",
+      "cnn_seconds_all_four": 24.77169406500002,
+      "hog_seconds": 17.78992543900017,
+      "svm_prediction_seconds": 0.10678957099980835,
+      "total_seconds": 42.668409075
+    },
+    {
+      "condition": "gaussian_noise_s4",
+      "cnn_seconds_all_four": 21.84704339399991,
+      "hog_seconds": 17.856811059999927,
+      "svm_prediction_seconds": 0.16157458099996802,
+      "total_seconds": 39.865429034999806
+    },
+    {
+      "condition": "gaussian_noise_s5",
+      "cnn_seconds_all_four": 36.01814192699999,
+      "hog_seconds": 18.120915719999857,
+      "svm_prediction_seconds": 0.1978794189999462,
+      "total_seconds": 54.33693706599979
+    },
+    {
+      "condition": "gaussian_blur_s1",
+      "cnn_seconds_all_four": 22.313132214000007,
+      "hog_seconds": 18.588595393000105,
+      "svm_prediction_seconds": 0.23461408599996503,
+      "total_seconds": 41.13634169300008
+    },
+    {
+      "condition": "gaussian_blur_s2",
+      "cnn_seconds_all_four": 25.151417939999646,
+      "hog_seconds": 17.561939668000377,
+      "svm_prediction_seconds": 0.1610111909999432,
+      "total_seconds": 42.87436879899997
+    },
+    {
+      "condition": "gaussian_blur_s3",
+      "cnn_seconds_all_four": 23.381072181000036,
+      "hog_seconds": 18.730773062000026,
+      "svm_prediction_seconds": 0.23912181199966653,
+      "total_seconds": 42.35096705499973
+    },
+    {
+      "condition": "gaussian_blur_s4",
+      "cnn_seconds_all_four": 22.5570424550001,
+      "hog_seconds": 17.766071740999905,
+      "svm_prediction_seconds": 0.16540188699991631,
+      "total_seconds": 40.48851608299992
+    },
+    {
+      "condition": "gaussian_blur_s5",
+      "cnn_seconds_all_four": 25.55940788099997,
+      "hog_seconds": 17.28107762899981,
+      "svm_prediction_seconds": 0.1633985820003545,
+      "total_seconds": 43.003884092000135
+    }
+  ],
+  "cifar10_c_preparation_seconds": 591.5870510579998,
+  "total_measured_inference_seconds": 491.2109022689997,
+  "predictions_path": "reports/final_evaluation_seed42_v1/test_predictions.npz",
+  "predictions_sha256": "53b0f629fc663268aa118d7a159494a4656842379f22eb84863b03a80a725ecd",
+  "prediction_reload_passed": true
+}

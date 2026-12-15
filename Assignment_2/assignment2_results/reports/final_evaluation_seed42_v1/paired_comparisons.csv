@@ -1,0 +1,21 @@
+comparison,model,reference_model,metric,difference_pp,ci95_lower_pp,ci95_upper_pp
+CNN minus HOG + SVM,shared_cnn,hog_svm,clean,18.8,17.73,19.869999999999997
+CNN minus HOG + SVM,shared_cnn,hog_svm,gaussian_noise,37.50200000000033,36.68995000000018,38.338000000000164
+CNN minus HOG + SVM,shared_cnn,hog_svm,gaussian_blur,13.169999999999977,12.215549999999952,14.136249999999972
+CNN minus HOG + SVM,shared_cnn,hog_svm,mean_corrupted,25.336000000000052,24.62897500000023,26.06005000000008
+A minus shared CNN,A_clean,shared_cnn,clean,0.8,0.12,1.52
+A minus shared CNN,A_clean,shared_cnn,gaussian_noise,1.5340000000000011,1.0039500000000008,2.0421499999999972
+A minus shared CNN,A_clean,shared_cnn,gaussian_blur,0.8980000000000046,0.28989999999999894,1.4699999999999978
+A minus shared CNN,A_clean,shared_cnn,mean_corrupted,1.2159999999999982,0.7480000000000037,1.6641249999999976
+B minus A,B_random,A_clean,clean,-1.2,-1.81,-0.6
+B minus A,B_random,A_clean,gaussian_noise,9.700000000000044,9.063950000000018,10.304000000000038
+B minus A,B_random,A_clean,gaussian_blur,6.930000000000043,6.276000000000015,7.596100000000049
+B minus A,B_random,A_clean,mean_corrupted,8.315000000000092,7.808000000000099,8.789025000000061
+C minus A,C_progressive,A_clean,clean,-2.39,-3.0700000000000003,-1.73
+C minus A,C_progressive,A_clean,gaussian_noise,9.77600000000003,9.167800000000055,10.38005000000007
+C minus A,C_progressive,A_clean,gaussian_blur,6.8820000000000245,6.156000000000006,7.620100000000027
+C minus A,C_progressive,A_clean,mean_corrupted,8.329000000000066,7.821000000000071,8.845000000000045
+C minus B,C_progressive,B_random,clean,-1.1900000000000002,-1.6400000000000001,-0.7297500000000013
+C minus B,C_progressive,B_random,gaussian_noise,0.07600000000000016,-0.21599999999999958,0.3679999999999996
+C minus B,C_progressive,B_random,gaussian_blur,-0.04800000000000009,-0.3839999999999999,0.28599999999999903
+C minus B,C_progressive,B_random,mean_corrupted,0.014000000000000156,-0.25204999999999994,0.27502500000000046

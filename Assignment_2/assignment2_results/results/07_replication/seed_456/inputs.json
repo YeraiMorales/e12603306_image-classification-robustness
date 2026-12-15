@@ -1,0 +1,69 @@
+{
+  "seed": 456,
+  "models": [
+    "shared",
+    "A",
+    "B",
+    "C"
+  ],
+  "sha256": {
+    "shared": "bcc0e8d9721b0268ff64adcfe037cda340cd32698bd35e6b9df7e8644500b75e",
+    "A": "1b46c1d329948f80c01d1d73c604e1e3cf72bde04f84bb7df5f3a8621751a588",
+    "B": "5dfa1bcaf6e05c33376e92f0db544239c8ba0e6dae46c3528437f4f224d71dfc",
+    "C": "c973f280523a698fbfdc7287bad765226c20a43938bf8d9e69b28c4c6e7b1a1c"
+  },
+  "normalization": {
+    "mean": [
+      0.4918399328533497,
+      0.4825411911934915,
+      0.44681958341843686
+    ],
+    "std": [
+      0.24705073072319012,
+      0.24354212224302474,
+      0.26169221308322804
+    ]
+  },
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+  "conditions": [
+    "clean",
+    "gaussian_noise_s1",
+    "gaussian_noise_s2",
+    "gaussian_noise_s3",
+    "gaussian_noise_s4",
+    "gaussian_noise_s5",
+    "gaussian_blur_s1",
+    "gaussian_blur_s2",
+    "gaussian_blur_s3",
+    "gaussian_blur_s4",
+    "gaussian_blur_s5",
+    "fog_s1",
+    "fog_s2",
+    "fog_s3",
+    "fog_s4",
+    "fog_s5",
+    "jpeg_compression_s1",
+    "jpeg_compression_s2",
+    "jpeg_compression_s3",
+    "jpeg_compression_s4",
+    "jpeg_compression_s5",
+    "pixelate_s1",
+    "pixelate_s2",
+    "pixelate_s3",
+    "pixelate_s4",
+    "pixelate_s5"
+  ],
+  "target_hash": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+}

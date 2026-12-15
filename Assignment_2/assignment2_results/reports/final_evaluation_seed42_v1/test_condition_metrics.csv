@@ -1,0 +1,56 @@
+model_key,model,key,corruption,severity,images,correct,accuracy,error
+hog_svm,HOG + SVM,clean,clean,0,10000,5535,0.5535,0.4465
+hog_svm,HOG + SVM,gaussian_noise_s1,gaussian_noise,1,10000,3698,0.3698,0.6302
+hog_svm,HOG + SVM,gaussian_noise_s2,gaussian_noise,2,10000,2645,0.2645,0.7355
+hog_svm,HOG + SVM,gaussian_noise_s3,gaussian_noise,3,10000,1998,0.1998,0.8002
+hog_svm,HOG + SVM,gaussian_noise_s4,gaussian_noise,4,10000,1759,0.1759,0.8241
+hog_svm,HOG + SVM,gaussian_noise_s5,gaussian_noise,5,10000,1593,0.1593,0.8407
+hog_svm,HOG + SVM,gaussian_blur_s1,gaussian_blur,1,10000,5508,0.5508,0.44920000000000004
+hog_svm,HOG + SVM,gaussian_blur_s2,gaussian_blur,2,10000,5269,0.5269,0.47309999999999997
+hog_svm,HOG + SVM,gaussian_blur_s3,gaussian_blur,3,10000,5101,0.5101,0.4899
+hog_svm,HOG + SVM,gaussian_blur_s4,gaussian_blur,4,10000,4963,0.4963,0.5037
+hog_svm,HOG + SVM,gaussian_blur_s5,gaussian_blur,5,10000,4559,0.4559,0.5441
+shared_cnn,Shared CNN,clean,clean,0,10000,7415,0.7415,0.25849999999999995
+shared_cnn,Shared CNN,gaussian_noise_s1,gaussian_noise,1,10000,7098,0.7098,0.2902
+shared_cnn,Shared CNN,gaussian_noise_s2,gaussian_noise,2,10000,6606,0.6606,0.33940000000000003
+shared_cnn,Shared CNN,gaussian_noise_s3,gaussian_noise,3,10000,5972,0.5972,0.40280000000000005
+shared_cnn,Shared CNN,gaussian_noise_s4,gaussian_noise,4,10000,5583,0.5583,0.4417
+shared_cnn,Shared CNN,gaussian_noise_s5,gaussian_noise,5,10000,5185,0.5185,0.48150000000000004
+shared_cnn,Shared CNN,gaussian_blur_s1,gaussian_blur,1,10000,7369,0.7369,0.2631
+shared_cnn,Shared CNN,gaussian_blur_s2,gaussian_blur,2,10000,6818,0.6818,0.31820000000000004
+shared_cnn,Shared CNN,gaussian_blur_s3,gaussian_blur,3,10000,6463,0.6463,0.3537
+shared_cnn,Shared CNN,gaussian_blur_s4,gaussian_blur,4,10000,6092,0.6092,0.39080000000000004
+shared_cnn,Shared CNN,gaussian_blur_s5,gaussian_blur,5,10000,5243,0.5243,0.4757
+A_clean,A — Clean,clean,clean,0,10000,7495,0.7495,0.25049999999999994
+A_clean,A — Clean,gaussian_noise_s1,gaussian_noise,1,10000,7271,0.7271,0.27290000000000003
+A_clean,A — Clean,gaussian_noise_s2,gaussian_noise,2,10000,6754,0.6754,0.3246
+A_clean,A — Clean,gaussian_noise_s3,gaussian_noise,3,10000,6106,0.6106,0.38939999999999997
+A_clean,A — Clean,gaussian_noise_s4,gaussian_noise,4,10000,5740,0.574,0.42600000000000005
+A_clean,A — Clean,gaussian_noise_s5,gaussian_noise,5,10000,5340,0.534,0.46599999999999997
+A_clean,A — Clean,gaussian_blur_s1,gaussian_blur,1,10000,7446,0.7446,0.25539999999999996
+A_clean,A — Clean,gaussian_blur_s2,gaussian_blur,2,10000,6923,0.6923,0.3077
+A_clean,A — Clean,gaussian_blur_s3,gaussian_blur,3,10000,6548,0.6548,0.34519999999999995
+A_clean,A — Clean,gaussian_blur_s4,gaussian_blur,4,10000,6153,0.6153,0.38470000000000004
+A_clean,A — Clean,gaussian_blur_s5,gaussian_blur,5,10000,5364,0.5364,0.4636
+B_random,B — Random,clean,clean,0,10000,7375,0.7375,0.26249999999999996
+B_random,B — Random,gaussian_noise_s1,gaussian_noise,1,10000,7382,0.7382,0.26180000000000003
+B_random,B — Random,gaussian_noise_s2,gaussian_noise,2,10000,7300,0.73,0.27
+B_random,B — Random,gaussian_noise_s3,gaussian_noise,3,10000,7209,0.7209,0.2791
+B_random,B — Random,gaussian_noise_s4,gaussian_noise,4,10000,7111,0.7111,0.28890000000000005
+B_random,B — Random,gaussian_noise_s5,gaussian_noise,5,10000,7059,0.7059,0.29410000000000003
+B_random,B — Random,gaussian_blur_s1,gaussian_blur,1,10000,7373,0.7373,0.26270000000000004
+B_random,B — Random,gaussian_blur_s2,gaussian_blur,2,10000,7268,0.7268,0.2732
+B_random,B — Random,gaussian_blur_s3,gaussian_blur,3,10000,7216,0.7216,0.2784
+B_random,B — Random,gaussian_blur_s4,gaussian_blur,4,10000,7132,0.7132,0.28680000000000005
+B_random,B — Random,gaussian_blur_s5,gaussian_blur,5,10000,6910,0.691,0.30900000000000005
+C_progressive,C — Progressive,clean,clean,0,10000,7256,0.7256,0.2744
+C_progressive,C — Progressive,gaussian_noise_s1,gaussian_noise,1,10000,7300,0.73,0.27
+C_progressive,C — Progressive,gaussian_noise_s2,gaussian_noise,2,10000,7292,0.7292,0.27080000000000004
+C_progressive,C — Progressive,gaussian_noise_s3,gaussian_noise,3,10000,7228,0.7228,0.2772
+C_progressive,C — Progressive,gaussian_noise_s4,gaussian_noise,4,10000,7158,0.7158,0.2842
+C_progressive,C — Progressive,gaussian_noise_s5,gaussian_noise,5,10000,7121,0.7121,0.28790000000000004
+C_progressive,C — Progressive,gaussian_blur_s1,gaussian_blur,1,10000,7267,0.7267,0.2733
+C_progressive,C — Progressive,gaussian_blur_s2,gaussian_blur,2,10000,7242,0.7242,0.27580000000000005
+C_progressive,C — Progressive,gaussian_blur_s3,gaussian_blur,3,10000,7202,0.7202,0.27980000000000005
+C_progressive,C — Progressive,gaussian_blur_s4,gaussian_blur,4,10000,7155,0.7155,0.2845
+C_progressive,C — Progressive,gaussian_blur_s5,gaussian_blur,5,10000,7009,0.7009,0.29910000000000003

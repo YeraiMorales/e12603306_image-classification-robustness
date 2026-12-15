@@ -1,0 +1,704 @@
+[
+  {
+    "condition": "clean",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.15298556400000507,
+      "A": 0.1675973429998976,
+      "B": 0.15666522900005475,
+      "C": 0.153528424000001
+    },
+    "images_sha256": "f9b1e2130bab680db56eb06d886f7f1ad0f1183907ceff4659d1735c890f5b04",
+    "predictions_sha256": "c0aa6b661c1acdf50ded7cc9952866cb5713bf624a4e8c801b563415ecfc434a"
+  },
+  {
+    "condition": "gaussian_noise_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.21375495699999192,
+      "A": 0.21462245999998686,
+      "B": 0.2082085490000054,
+      "C": 0.20423353099999986
+    },
+    "images_sha256": "de00b131defaff4e06d098f47e6875dd1c6151ada8d6acfdff596c981370ec4c",
+    "predictions_sha256": "2b7463ec4403eaf3c0b395727d0812c46ed7db20a7f7b8990884c53ef0e31269"
+  },
+  {
+    "condition": "gaussian_noise_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.21045060299991292,
+      "A": 0.21295183400002315,
+      "B": 0.21450323100009427,
+      "C": 0.2027016240000421
+    },
+    "images_sha256": "bad688c5346ec4b7dd3c2d790482d6401eced531f76028b9e0ec6304192f0f90",
+    "predictions_sha256": "3feb3816cb7e1ce4a12eb3528e758c1ef3e84b08493e2b934c772c765273da8f"
+  },
+  {
+    "condition": "gaussian_noise_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.2175336080000534,
+      "A": 0.20916231399996832,
+      "B": 0.21100783399992906,
+      "C": 0.21198830299999827
+    },
+    "images_sha256": "d3bf424a5022f90ad1229981613d3aaa63e53f20ca874e8577a78548470441b2",
+    "predictions_sha256": "57770a87f6b3ad0c29128896927fbe61a3d376ae0030a18a20af4191c67ff5f3"
+  },
+  {
+    "condition": "gaussian_noise_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.22612669900001947,
+      "A": 0.21250247999989824,
+      "B": 0.2100990810000667,
+      "C": 0.22947898600000372
+    },
+    "images_sha256": "50f5bef6af2a0f52889767ae1edeef884a412d32f5fec27b448451dd2a66a60e",
+    "predictions_sha256": "b1b328c11e818ee8c506e870e4c19f22b30379a9f378644a8749a12b1536890a"
+  },
+  {
+    "condition": "gaussian_noise_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.19303792999994585,
+      "A": 0.18646702399996684,
+      "B": 0.18708448500001396,
+      "C": 0.19551082600003156
+    },
+    "images_sha256": "05c7e8d3e8d40855765e8eb51987e66acee58caea1c16752bffa8657fde96fa9",
+    "predictions_sha256": "4cfa8c7882608ae8b8b041a551cf7caa7fb33b3ac0d964d5ec43eb7f8f31ce48"
+  },
+  {
+    "condition": "gaussian_blur_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.18850063700006103,
+      "A": 0.1904243830000496,
+      "B": 0.18730164799990234,
+      "C": 0.18777555500003018
+    },
+    "images_sha256": "0cf7298e4909869a8066dfa92ef8e9a107b3625fac3d4f4f2df2c7a6f916edfe",
+    "predictions_sha256": "88a10bf9efb450ef9cfc5ba70f18a0e06b3dd1da3c74f49f6bf8e082875957d7"
+  },
+  {
+    "condition": "gaussian_blur_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.18740390300001764,
+      "A": 0.1894858950000753,
+      "B": 0.1866192279999268,
+      "C": 0.19193021900002805
+    },
+    "images_sha256": "edbb95e1d154bed18d427e548f637f3ce111c4d4a26c73e7502fc29720572f49",
+    "predictions_sha256": "adf3055961c26ed7d12c8ca0023f789174a23f586b9b29c8f2169697e3baf711"
+  },
+  {
+    "condition": "gaussian_blur_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.19973372300000847,
+      "A": 0.18719404700004816,
+      "B": 0.18646328600004836,
+      "C": 0.18381262200000492
+    },
+    "images_sha256": "139214787715d637f9475f4683d44faf418c7d550432a98c6deadf83a3f5d587",
+    "predictions_sha256": "0df9cdd9f2102b916aff48301147ddb76fdfce5cf25accdf47e85694e10dd9e4"
+  },
+  {
+    "condition": "gaussian_blur_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1886766190000344,
+      "A": 0.19485092700006135,
+      "B": 0.18891819999998916,
+      "C": 0.18778321599995706
+    },
+    "images_sha256": "122c32046e86a65978038886fb9f6a186eafcb375ffbc7b66396b199141addd4",
+    "predictions_sha256": "3926f6d4ad5b6f36b8d947b05ecfe6711cc71ef89fce8d9e0499a5cabbc3ec05"
+  },
+  {
+    "condition": "gaussian_blur_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1897560259999409,
+      "A": 0.18819939599995905,
+      "B": 0.19509953500005395,
+      "C": 0.1907097949999752
+    },
+    "images_sha256": "e366c5e7ccabd141c970a4b677c7559066ac5423da4dd14b329515da512f5691",
+    "predictions_sha256": "2a957e2b79f1ecb842efa3f702e6c79c36642962e9c1ee0d1f9220af77a80a42"
+  },
+  {
+    "condition": "fog_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1914241709999942,
+      "A": 0.18866122800000085,
+      "B": 0.1910348269999531,
+      "C": 0.19484865599997647
+    },
+    "images_sha256": "9fddac03b54fc7f5f3a4851c5d3c94390033749d4c256e5ea4321e6abe55ec93",
+    "predictions_sha256": "e136041ff9cf7d456b3ef06bf7d781f4ae4aaab4d573c8d5f86f53d830caeb1f"
+  },
+  {
+    "condition": "fog_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1882789410000214,
+      "A": 0.18400139799996396,
+      "B": 0.18542834699997002,
+      "C": 0.18758351600001788
+    },
+    "images_sha256": "2eead7048b28d798ed12d1bb19fef3014ab611fe7ec5193fc46d7c16f4e5d3fe",
+    "predictions_sha256": "e4178f494e0da0fa2a4a9866bcf3ff51b7ac1f532ac69c1e565e1f6c38d74e1d"
+  },
+  {
+    "condition": "fog_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.18870744799994554,
+      "A": 0.18560584700003346,
+      "B": 0.18561196000007385,
+      "C": 0.1870694529999355
+    },
+    "images_sha256": "5e8eaca8be90f938548750e0c4c9c15cc4dcd4711770e39d158248d8e3c8fdaf",
+    "predictions_sha256": "45258eb580cac02c10dc21635afecd1bdeb19f70feb9bab6f9333075dc5c9661"
+  },
+  {
+    "condition": "fog_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.19105046599997877,
+      "A": 0.18712550700001884,
+      "B": 0.1844835660000399,
+      "C": 0.18416121500001736
+    },
+    "images_sha256": "80604aaad7c4dee58aaba02330584b8d571de45a66bf6d894b313a30c8fdefab",
+    "predictions_sha256": "740280b07025601f60e94acc99f7773c706ddae8bd2be545e380e7e5415423cb"
+  },
+  {
+    "condition": "fog_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1894828790000247,
+      "A": 0.1940158639999936,
+      "B": 0.19067406499993922,
+      "C": 0.18443120300003102
+    },
+    "images_sha256": "7628545ed11f1217e5c7b4cb8506b870d0c6589858221395df4ca5b86bbf19fa",
+    "predictions_sha256": "76b06d5d0aef8f9cd3af809170ecf3b8a76e8845eb8390196a434443ff81f8b4"
+  },
+  {
+    "condition": "jpeg_compression_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1882256139999754,
+      "A": 0.1887394809999705,
+      "B": 0.22055926599989562,
+      "C": 0.21041679600000407
+    },
+    "images_sha256": "8e669fd9f4894db35fc019ac82e85e90c0d3d1008ec8563086cde1a12689ce9b",
+    "predictions_sha256": "6231149071520333e14b733aa6b00beca092723978641a44d2969fd7a636b611"
+  },
+  {
+    "condition": "jpeg_compression_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.20612985900004333,
+      "A": 0.2080341610000005,
+      "B": 0.22383732299999792,
+      "C": 0.20656286600001295
+    },
+    "images_sha256": "575bdee1bb5dce7d21f918ca4b264b9efa9a632549ce14abf491d4b23e671323",
+    "predictions_sha256": "a87521355c0b3cfa36d80884cccf52f7e13eb6124600fccd97fb499d12b61a4e"
+  },
+  {
+    "condition": "jpeg_compression_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.21722131000001355,
+      "A": 0.21442152000008718,
+      "B": 0.2238957729999811,
+      "C": 0.21279658200000995
+    },
+    "images_sha256": "6e26cc00712fd1cf10e0291b93356f4164765d6d8cd25271a068beb5173be413",
+    "predictions_sha256": "e815820d005a79eb5ee89f6f2adba71e910e4357c84c1e435e3ab4b88baf6984"
+  },
+  {
+    "condition": "jpeg_compression_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.21037640399993052,
+      "A": 0.2122237359999417,
+      "B": 0.20561109700008728,
+      "C": 0.20843795400003273
+    },
+    "images_sha256": "311c298bb1b4c7c2aaa24fba376b2377c1ce390cfe9366add189d4d0fe0f9ed6",
+    "predictions_sha256": "28dbf638ffa8211c212e04d4b8ec3745fd2586d7b2815ead037902a28d1dc078"
+  },
+  {
+    "condition": "jpeg_compression_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.2332942229999162,
+      "A": 0.22290086800001063,
+      "B": 0.21753353799999786,
+      "C": 0.2186273209999854
+    },
+    "images_sha256": "77d6e21e4da41ee60724624b60243625d17ed27e1e02d2778ddb2ee6da2f5576",
+    "predictions_sha256": "f3fb0ca635f286c4bd3b9e6318482ffcb45c3a3883e5c731a125d240e0717583"
+  },
+  {
+    "condition": "pixelate_s1",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.22350832799997988,
+      "A": 0.1912237430000232,
+      "B": 0.18578996199994435,
+      "C": 0.19213696300005267
+    },
+    "images_sha256": "d51f8d07f1a3bf5f39b97f8a67f54fca5a49c55ce293acd57029c20de9ec543b",
+    "predictions_sha256": "a2fbeaa1ec454cc8619b9e09caaebe9a1437da684c65d9ba8237835e9e404bbb"
+  },
+  {
+    "condition": "pixelate_s2",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.18656945999998698,
+      "A": 0.18639989800010426,
+      "B": 0.18998787800001082,
+      "C": 0.18460399200000666
+    },
+    "images_sha256": "f4d43bde6f6ac8ea929affe8e656ecb53cc119fdbbc526aca5f3325de025d059",
+    "predictions_sha256": "ae08c1775129ffab24699681613b53ac3d0e627cdaef0b40badf6b323aa661e9"
+  },
+  {
+    "condition": "pixelate_s3",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.1855380920000016,
+      "A": 0.186709393000001,
+      "B": 0.18713220200004343,
+      "C": 0.18702504800000952
+    },
+    "images_sha256": "463976e8e19ac7632874df244e26ef45751ee2b6418132594039f9cbc4b86403",
+    "predictions_sha256": "24b50997f2c54e90dfdd4c7371ba7ddcac50c3cdba1d71561e400e51e148c5cd"
+  },
+  {
+    "condition": "pixelate_s4",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.19185065199997098,
+      "A": 0.18768205199990007,
+      "B": 0.19017766699994354,
+      "C": 0.1857471320000741
+    },
+    "images_sha256": "e3772882db7aa728efae8780141606860f8018168df28b8c5ccff687805d2d1c",
+    "predictions_sha256": "66315038d8015c622bf5e6c06e3292a3b9386096ba5fc1ededa78947617c0032"
+  },
+  {
+    "condition": "pixelate_s5",
+    "environment": {
+      "python": "3.13.18",
+      "device": "cuda",
+      "cuda": "13.0",
+      "hardware": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.0"
+    },
+    "seconds": {
+      "shared": 0.18665800600001603,
+      "A": 0.1895329110000148,
+      "B": 0.19008099699999548,
+      "C": 0.1914812190000248
+    },
+    "images_sha256": "5edc917cc366bf0e9f0c68b6a617207c5e65f8543c288f5309e7461fff980144",
+    "predictions_sha256": "5d3e56fd85cb7b2987b1580057ac3876d86971dce4593f1b103d249b8d35b316"
+  }
+]

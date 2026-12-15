@@ -1,0 +1,11 @@
+seed,comparison,metric,difference_pp,ci95_low_pp,ci95_high_pp
+42,CNN minus HOG + SVM,clean,+18.80,+17.73,+19.87
+42,CNN minus HOG + SVM,mean_corrupted,+25.34,+24.63,+26.06
+42,A minus shared CNN,clean,+0.80,+0.12,+1.52
+42,A minus shared CNN,mean_corrupted,+1.22,+0.75,+1.66
+42,B minus A,clean,-1.20,-1.81,-0.60
+42,B minus A,mean_corrupted,+8.32,+7.81,+8.79
+42,C minus A,clean,-2.39,-3.07,-1.73
+42,C minus A,mean_corrupted,+8.33,+7.82,+8.85
+42,C minus B,clean,-1.19,-1.64,-0.73
+42,C minus B,mean_corrupted,+0.01,-0.25,+0.28

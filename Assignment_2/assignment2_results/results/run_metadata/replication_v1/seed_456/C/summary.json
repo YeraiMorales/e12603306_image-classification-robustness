@@ -1,0 +1,795 @@
+{
+  "config": {
+    "architecture": "SmallCNN_v1",
+    "width": 32,
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "seed": 456,
+    "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+    "normalization": {
+      "mean": [
+        0.4918399328533497,
+        0.4825411911934915,
+        0.44681958341843686
+      ],
+      "std": [
+        0.24705073072319012,
+        0.24354212224302474,
+        0.26169221308322804
+      ]
+    },
+    "branch": "C",
+    "epochs": 15,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 128,
+    "base_sha256": "bcc0e8d9721b0268ff64adcfe037cda340cd32698bd35e6b9df7e8644500b75e",
+    "base_epoch": 6,
+    "plan_sha256": "cc8907e768498cf32fcb4c4dacaaeae60b625b0b8d2bf054412fdf2baf21e3a1",
+    "matched_B_C_plan_counts": {
+      "B": [
+        [
+          67500,
+          67500,
+          67500,
+          67500,
+          67500
+        ],
+        [
+          67500,
+          67500,
+          67500,
+          67500,
+          67500
+        ]
+      ],
+      "C": [
+        [
+          67500,
+          67500,
+          67500,
+          67500,
+          67500
+        ],
+        [
+          67500,
+          67500,
+          67500,
+          67500,
+          67500
+        ]
+      ]
+    },
+    "corruption_probability": 1.0,
+    "learning_rate_schedule": "constant",
+    "noise_std": [
+      0.04,
+      0.06,
+      0.08,
+      0.09,
+      0.1
+    ],
+    "blur_sigma": [
+      0.4,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ],
+    "validation_seed": 2718,
+    "corruption_seed": 314,
+    "train_size": 45000,
+    "validation_size": 5000
+  },
+  "selected_epoch": 15,
+  "history": [
+    {
+      "epoch": 0,
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "clean_validation": {
+        "loss": 0.728005908203125,
+        "accuracy": 0.7502,
+        "error": 0.24980000000000002,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6464663089998339
+      },
+      "corrupted_validation": {
+        "loss": 1.12233935546875,
+        "accuracy": 0.6288,
+        "error": 0.3712,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.5937763869999344
+      }
+    },
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.48761089409722225,
+        "accuracy": 0.8328888888888889,
+        "error": 0.1671111111111111,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.26955369799998
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.7099802734375,
+        "accuracy": 0.7616,
+        "error": 0.23839999999999995,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6281288459999814
+      },
+      "corrupted_validation": {
+        "loss": 0.97666748046875,
+        "accuracy": 0.6746,
+        "error": 0.3254,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.554910295999889
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.4479911458333333,
+        "accuracy": 0.8471777777777778,
+        "error": 0.1528222222222222,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.25695396900005
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.7177515625,
+        "accuracy": 0.762,
+        "error": 0.238,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.659874309000088
+      },
+      "corrupted_validation": {
+        "loss": 0.97038076171875,
+        "accuracy": 0.6762,
+        "error": 0.3238,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.6195848869999736
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.42576072048611113,
+        "accuracy": 0.8562444444444445,
+        "error": 0.14375555555555553,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.398366905999865
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.74744130859375,
+        "accuracy": 0.7548,
+        "error": 0.24519999999999997,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.9842756450002526
+      },
+      "corrupted_validation": {
+        "loss": 0.93227333984375,
+        "accuracy": 0.6832,
+        "error": 0.31679999999999997,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 2.728446861000066
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.4874892795138889,
+        "accuracy": 0.8328444444444445,
+        "error": 0.1671555555555555,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.895975090999855
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.770449169921875,
+        "accuracy": 0.7526,
+        "error": 0.24739999999999995,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.7309145300000637
+      },
+      "corrupted_validation": {
+        "loss": 0.82905283203125,
+        "accuracy": 0.7246,
+        "error": 0.2754,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.6150190379999003
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 0.45462495659722224,
+        "accuracy": 0.8452666666666667,
+        "error": 0.15473333333333328,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.39779356600002
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.800057958984375,
+        "accuracy": 0.7472,
+        "error": 0.2528,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6572749239999212
+      },
+      "corrupted_validation": {
+        "loss": 0.84009140625,
+        "accuracy": 0.7218,
+        "error": 0.2782,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.6213082940003005
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 0.4324370659722222,
+        "accuracy": 0.8530666666666666,
+        "error": 0.14693333333333336,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.799326350999763
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.799744189453125,
+        "accuracy": 0.7574,
+        "error": 0.24260000000000004,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.648861148999913
+      },
+      "corrupted_validation": {
+        "loss": 0.8634478515625,
+        "accuracy": 0.719,
+        "error": 0.281,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.6330358509999314
+      }
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "loss": 0.46544066840277776,
+        "accuracy": 0.8404888888888888,
+        "error": 0.15951111111111116,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.633716474000266
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.8232060546875,
+        "accuracy": 0.7508,
+        "error": 0.24919999999999998,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6716980200003491
+      },
+      "corrupted_validation": {
+        "loss": 0.834432421875,
+        "accuracy": 0.7252,
+        "error": 0.27480000000000004,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 2.6205250179996256
+      }
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "loss": 0.4521807291666667,
+        "accuracy": 0.8436444444444444,
+        "error": 0.15635555555555558,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.90157804400002
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.82409228515625,
+        "accuracy": 0.7586,
+        "error": 0.24139999999999995,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.7390128010000012
+      },
+      "corrupted_validation": {
+        "loss": 0.84058154296875,
+        "accuracy": 0.7316,
+        "error": 0.26839999999999997,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.82612689299998
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "loss": 0.43318780381944444,
+        "accuracy": 0.8492666666666666,
+        "error": 0.15073333333333339,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.57346201499996
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.819501953125,
+        "accuracy": 0.757,
+        "error": 0.243,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.9910740849999797
+      },
+      "corrupted_validation": {
+        "loss": 0.84544755859375,
+        "accuracy": 0.7284,
+        "error": 0.27159999999999995,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 2.5669666750000033
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "loss": 0.45226380208333333,
+        "accuracy": 0.8453555555555555,
+        "error": 0.15464444444444447,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 15.746479356999998
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.90587900390625,
+        "accuracy": 0.7416,
+        "error": 0.25839999999999996,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.9177172919999634
+      },
+      "corrupted_validation": {
+        "loss": 0.85006572265625,
+        "accuracy": 0.731,
+        "error": 0.269,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.5083702279999898
+      }
+    },
+    {
+      "epoch": 11,
+      "train": {
+        "loss": 0.44256805555555556,
+        "accuracy": 0.8470888888888889,
+        "error": 0.1529111111111111,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.07560021100005
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.879196875,
+        "accuracy": 0.7512,
+        "error": 0.24880000000000002,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6487273660000028
+      },
+      "corrupted_validation": {
+        "loss": 0.85649013671875,
+        "accuracy": 0.7348,
+        "error": 0.2652,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.5648585299999809
+      }
+    },
+    {
+      "epoch": 12,
+      "train": {
+        "loss": 0.4251783420138889,
+        "accuracy": 0.8540888888888889,
+        "error": 0.1459111111111111,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.220441977000007
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.8934318359375,
+        "accuracy": 0.7476,
+        "error": 0.25239999999999996,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6556117949999702
+      },
+      "corrupted_validation": {
+        "loss": 0.84730205078125,
+        "accuracy": 0.7364,
+        "error": 0.26359999999999995,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.601410245000011
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "loss": 0.48356788194444444,
+        "accuracy": 0.8303333333333334,
+        "error": 0.16966666666666663,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.318281383999988
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 1.009890625,
+        "accuracy": 0.7298,
+        "error": 0.2702,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6630715939999732
+      },
+      "corrupted_validation": {
+        "loss": 0.893226953125,
+        "accuracy": 0.7276,
+        "error": 0.2724,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 1.5322004089999837
+      }
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "loss": 0.47237061631944444,
+        "accuracy": 0.8372222222222222,
+        "error": 0.1627777777777778,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.35142457400002
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.9293146484375,
+        "accuracy": 0.7394,
+        "error": 0.26060000000000005,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.6849397370000361
+      },
+      "corrupted_validation": {
+        "loss": 0.8676703125,
+        "accuracy": 0.728,
+        "error": 0.272,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 2.479108167999982
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "loss": 0.4567062065972222,
+        "accuracy": 0.8431333333333333,
+        "error": 0.1568666666666667,
+        "images": 45000,
+        "batches": 352,
+        "seconds": 16.651475294000022
+      },
+      "environment": {
+        "python": "3.13.18",
+        "device": "cuda",
+        "cuda": "13.0",
+        "hardware": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "pillow": "13.0.0",
+        "scikit-image": "0.25.2",
+        "scikit-learn": "1.6.1",
+        "joblib": "1.6.0",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      },
+      "lr": 0.0003,
+      "clean_validation": {
+        "loss": 0.9971470703125,
+        "accuracy": 0.7288,
+        "error": 0.2712,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 0.9681537609999964
+      },
+      "corrupted_validation": {
+        "loss": 0.9067771484375,
+        "accuracy": 0.7242,
+        "error": 0.27580000000000005,
+        "images": 5000,
+        "batches": 40,
+        "seconds": 2.149603683999999
+      }
+    }
+  ],
+  "sha256": "c973f280523a698fbfdc7287bad765226c20a43938bf8d9e69b28c4c6e7b1a1c",
+  "updates": 5280
+}

@@ -1,0 +1,37 @@
+# Local environments and tools
+.venv/
+.work/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.DS_Store
+
+# Local runs and downloads
+data/
+checkpoints/
+splits/
+reports/
+# Keep the exported summaries and figures referenced in the Assignment 2 report.
+!Assignment_2/assignment2_results/reports/
+cifar-10-batches-py/
+CIFAR-10-C/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.joblib
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.zip
+*.tmp
+*.part
+*.partial
+# Keep course handouts local
+Assignment_*/Assignment *.pdf

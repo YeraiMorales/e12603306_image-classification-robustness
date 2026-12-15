@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "models": [
+    "HOG",
+    "shared",
+    "A",
+    "B",
+    "C"
+  ],
+  "sha256": {
+    "HOG": "10fef1c689cc7c99b75da7df6625ceb70988907918b1601a44adc2cd6a55a361",
+    "shared": "200497ae5c63ff95a7f0a60e5bf4485d86279c29305a9e85b909c608dc322753",
+    "A": "409f1b21b5d1cc96c8b29fcfdd6878f31efde265915124fd0e0a4e349ac3da7d",
+    "B": "6c87aa2048e21635547dbaeb8deddaf802c9a638bfb81f88a1447b98b0351074",
+    "C": "8b6a37f100c8745541f4d36714d927fe3bdb0084e4769d72b0f564981a55415b"
+  },
+  "normalization": {
+    "mean": [
+      0.4918399328533497,
+      0.4825411911934915,
+      0.44681958341843686
+    ],
+    "std": [
+      0.24705073072319012,
+      0.24354212224302474,
+      0.26169221308322804
+    ]
+  },
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "split_sha256": "8e505038999c282a5d13b0649f54f63aabb1e3f985f3a17522f5121f6fcb751a",
+  "conditions": [
+    "fog_s1",
+    "fog_s2",
+    "fog_s3",
+    "fog_s4",
+    "fog_s5",
+    "jpeg_compression_s1",
+    "jpeg_compression_s2",
+    "jpeg_compression_s3",
+    "jpeg_compression_s4",
+    "jpeg_compression_s5",
+    "pixelate_s1",
+    "pixelate_s2",
+    "pixelate_s3",
+    "pixelate_s4",
+    "pixelate_s5"
+  ],
+  "target_hash": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+}

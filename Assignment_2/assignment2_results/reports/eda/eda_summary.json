@@ -1,0 +1,105 @@
+{
+  "dataset": "CIFAR-10 official training split",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "torchvision": "0.29.1+cpu",
+    "scipy": "1.16.3"
+  },
+  "raw_image_shape": [
+    50000,
+    32,
+    32,
+    3
+  ],
+  "raw_image_dtype": "uint8",
+  "raw_pixel_range": [
+    0,
+    255
+  ],
+  "split_seed": 42,
+  "split_file": "splits/cifar10_split.json",
+  "counts_by_class": {
+    "airplane": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "automobile": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "bird": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "cat": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "deer": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "dog": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "frog": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "horse": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "ship": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    },
+    "truck": {
+      "official_training": 5000,
+      "training": 4500,
+      "validation": 500
+    }
+  },
+  "training_rgb_mean_0_to_1": [
+    0.4918399328533497,
+    0.4825411911934915,
+    0.44681958341843686
+  ],
+  "training_rgb_std_0_to_1": [
+    0.24705073072319012,
+    0.24354212224302474,
+    0.26169221308322804
+  ],
+  "preview_image_indices": [
+    37239,
+    1436
+  ],
+  "preview_noise_std": [
+    0.04,
+    0.06,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "preview_blur_sigma": [
+    0.4,
+    0.6,
+    0.7,
+    0.8,
+    1.0
+  ],
+  "corruption_reference": "https://github.com/hendrycks/robustness/blob/master/ImageNet-C/create_c/make_cifar_c.py",
+  "preview_blur_boundary_mode": "nearest",
+  "preview_blur_truncate": 4.0
+}
