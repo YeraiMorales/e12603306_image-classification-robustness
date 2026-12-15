@@ -1,4 +1,4 @@
-"""Validation-only ablations. Nothing here loads the official test partition."""
+"""Compare training runs and select the continuation duration using validation results."""
 
 import pandas as pd
 

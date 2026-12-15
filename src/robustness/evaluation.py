@@ -80,7 +80,7 @@ def load_svm(root, device):
         expected = report["environment"][package]
         if versions[package] != expected:
             raise RuntimeError(f"Install {package}=={expected} and restart the session.")
-    # Only use the user's own joblib artifact in the trusted project directory.
+    # Only load trusted models because joblib can execute code during deserialization.
     bundle = joblib.load(path)
     config = report["config"]
     expected_hog = {

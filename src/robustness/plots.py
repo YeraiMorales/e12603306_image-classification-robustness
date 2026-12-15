@@ -1,4 +1,4 @@
-"""Plot and export measured results without embedding conclusions in advance."""
+"""Export result tables and plot accuracy, training curves and example predictions."""
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -64,7 +64,7 @@ def plot_test(folder, tables):
 
 
 def examples(folder, arrays, targets, matrices, models):
-    # Fixed first qualifying example in test order, without hand-picking visually easy cases.
+    # Use the first matching test image so the examples are reproducible.
     fig, axes = plt.subplots(3, 3, figsize=(10, 8), layout="constrained")
     for row, kind in enumerate(GROUPS["unseen"]):
         key = kind + "_s5"
